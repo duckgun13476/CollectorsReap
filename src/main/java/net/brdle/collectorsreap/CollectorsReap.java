@@ -1,6 +1,7 @@
 package net.brdle.collectorsreap;
 
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
+import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import net.brdle.collectorsreap.common.config.CRConfig;
 import net.brdle.collectorsreap.common.item.CRItemSubRegistryHelper;
 import net.brdle.collectorsreap.proxy.ClientProxy;
@@ -17,7 +18,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
 public class CollectorsReap {
 	public static final String MODID = "collectorsreap";
 	public static final RegistryHelper REGISTRY_HELPER = RegistryHelper.create(MODID, helper -> {
-		helper.putSubHelper(Registries.ITEM, new CRItemSubRegistryHelper(helper));
+		CRItemSubRegistryHelper itemHelper = new CRItemSubRegistryHelper(helper);
+		helper.putSubHelper(Registries.ITEM, itemHelper);
+		helper.putSubHelper(Registries.BLOCK, new BlockSubRegistryHelper(helper, itemHelper));
 	});
 	public static CommonProxy proxy;
 
