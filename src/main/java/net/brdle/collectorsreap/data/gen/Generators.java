@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap.data.gen;
 
+import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.client.CRSpriteSourceProvider;
 import net.brdle.collectorsreap.data.pack.CRRegistries;
 import net.minecraft.core.HolderLookup;
@@ -9,12 +10,15 @@ import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import java.util.concurrent.CompletableFuture;
 
+@EventBusSubscriber(modid = CollectorsReap.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class Generators {
 
 	@SubscribeEvent
-	public void gatherData(GatherDataEvent e) {
+	public static void gatherData(GatherDataEvent e) {
 		DataGenerator gen = e.getGenerator();
 		PackOutput output = gen.getPackOutput();
 		ExistingFileHelper helper = e.getExistingFileHelper();

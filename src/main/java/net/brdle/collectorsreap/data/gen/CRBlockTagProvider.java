@@ -10,6 +10,7 @@ import net.brdle.collectorsreap.data.CRBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -18,7 +19,6 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import net.brdle.collectorsreap.compat.CRForgeTags;
-import vectorwing.farmersdelight.common.tag.ModTags;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -37,7 +37,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.addOptionalTag(Modid.GR.rl("farmlands"))
 			.addOptional(Modid.MND.rl("resurgent_soil_farmland"));
 		this.tag(CRBlockTags.PORTOBELLO_SPAWNABLE_ON)
-			.addTag(ModTags.MUSHROOM_COLONY_GROWABLE_ON)
+			.addOptionalTag(Modid.FD.rl("mushroom_colony_growable_on"))
 			.addTag(BlockTags.MUSHROOM_GROW_BLOCK)
 			.addTag(BlockTags.DIRT);
 		this.tag(CRBlockTags.LIME_SPAWNABLE_ON)
@@ -183,12 +183,12 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.add(CRBlocks.PANETTONE.get());
 
 		// Farmer's Delight
-		this.tag(ModTags.COMPOST_ACTIVATORS)
+		this.tag(farmersDelightTag("compost_activators"))
 			.add(CRBlocks.PORTOBELLO.get())
 			.add(CRBlocks.PORTOBELLO_COLONY.get());
-		this.tag(ModTags.UNAFFECTED_BY_RICH_SOIL)
+		this.tag(farmersDelightTag("unaffected_by_rich_soil"))
 			.add(CRBlocks.PORTOBELLO_COLONY.get());
-		this.tag(ModTags.WILD_CROPS)
+		this.tag(farmersDelightTag("wild_crops"))
 			.add(CRBlocks.DRAGON_BUSH.get());
 
 		// Blueprint
@@ -231,5 +231,9 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 		this.tag(Modid.TF.bt("portal/decoration")).add(CRBlocks.PORTOBELLO.get());
 		this.tag(Modid.IW.bt("small_mushrooms")).add(CRBlocks.PORTOBELLO.get());
 		this.tag(Modid.AUT.bt("snail_snacks")).add(CRBlocks.PORTOBELLO.get());
+	}
+
+	private static TagKey<Block> farmersDelightTag(String path) {
+		return BlockTags.create(Modid.FD.rl(path));
 	}
 }

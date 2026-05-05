@@ -343,7 +343,7 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 	}
 
 	private void chest(DeferredHolder<?, ?> chestItem) {
-		this.withExistingParent(Util.name(chestItem), "blueprint:item/template_chest");
+		this.getBuilder(Util.name(chestItem)).parent(new ModelFile.UncheckedModelFile("blueprint:item/template_chest"));
 	}
 
 	private void strawBrush(DeferredHolder<?, ?> brushItem) {

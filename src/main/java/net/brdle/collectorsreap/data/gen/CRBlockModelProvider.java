@@ -14,10 +14,12 @@ import net.brdle.collectorsreap.compat.Modid;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.ModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -32,6 +34,8 @@ import org.jetbrains.annotations.Nullable;
 public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 	public CRBlockModelProvider(final PackOutput output, final ExistingFileHelper helper) {
 		super(output, CollectorsReap.MODID, helper);
+		helper.trackGenerated(Util.rl(FarmersDelight.MODID, "block/crate_bottom"), ModelProvider.TEXTURE);
+		helper.trackGenerated(Util.rl(FarmersDelight.MODID, "block/template_crop_cross"), PackType.CLIENT_RESOURCES, ".json", "models");
 	}
 
 	@Override
@@ -47,7 +51,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.crateBlock(CRBlocks.PINK_DRAGON_FRUIT_CRATE.get(), "pink_dragon_fruit", false);
 		this.crateBlock(CRBlocks.LUCUMA_CRATE.get(), "lucuma", true);
 		this.crateBlock(CRBlocks.GILDED_LUCUMA_CRATE.get(), "gilded_lucuma", true);
-		this.customStageBlock(CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get(), Util.rl(FarmersDelight.MODID, "crop_cross"), "cross", BuddingDragonFruitBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
+		this.customStageBlock(CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get(), Util.rl(FarmersDelight.MODID, "block/template_crop_cross"), "cross", BuddingDragonFruitBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
 		this.cakeBlock(CRBlocks.LIME_CAKE);
 		this.candleCakeBlock(CRBlocks.CANDLE_LIME_CAKE, CRBlocks.LIME_CAKE);
 		this.candleCakeBlock(CRBlocks.WHITE_CANDLE_LIME_CAKE, CRBlocks.LIME_CAKE);
@@ -243,7 +247,10 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 	}
 
 	private void leafPile(DeferredHolder<Block, ? extends Block> leafPile, ResourceLocation texture, boolean tinted) {
-		ModelFile model = this.models().withExistingParent(Util.name(leafPile), "blueprint:block/" + (tinted ? "tinted_" : "") + "leaf_pile").texture("all", texture).renderType("cutout");
+		ModelFile model = this.models().getBuilder(Util.name(leafPile))
+			.parent(new ModelFile.UncheckedModelFile("blueprint:block/" + (tinted ? "tinted_" : "") + "leaf_pile"))
+			.texture("all", texture)
+			.renderType("cutout");
 		this.getMultipartBuilder(leafPile.get())
 			.part().modelFile(model).uvLock(true).rotationX(270).addModel().condition(BlockStateProperties.UP, true).end()
 			.part().modelFile(model).uvLock(true).rotationX(90).addModel().condition(BlockStateProperties.DOWN, true).end()
@@ -381,7 +388,8 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 				String name = Util.name(block);
 				String suffix = bites > 0 ? "_slice" + bites : "";
 				var mod = models()
-					.withExistingParent("block/" + name + suffix, Util.rl(FarmersDelight.MODID, "pie" + suffix))
+					.getBuilder("block/" + name + suffix)
+					.parent(new ModelFile.UncheckedModelFile(Util.rl(FarmersDelight.MODID, "block/template_pie" + suffix)))
 					.texture("top", resourceBlock(name + "_top"))
 					.texture("bottom", resourceBlock(name + "_bottom"))
 					.texture("side", resourceBlock(name + "_side"))
