@@ -238,7 +238,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.buttonBlock((ButtonBlock) button.get(), texture);
 	}
 
-	private void signs(Pair<DeferredHolder<Block, BlueprintStandingSignBlock>, DeferredHolder<Block, BlueprintWallSignBlock>> signs, Supplier<Block> planks) {
+	private void signs(Pair<? extends Supplier<BlueprintStandingSignBlock>, ? extends Supplier<BlueprintWallSignBlock>> signs, Supplier<? extends Block> planks) {
 		this.signBlock(signs.getFirst().get(), signs.getSecond().get(), this.blockTexture(planks.get()));
 	}
 
@@ -309,7 +309,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.horizontalBlock(ladder.get(), this.models().withExistingParent(Util.name(ladder), "block/ladder").texture("particle", texture).renderType("cutout").texture("texture", texture));
 	}
 
-	private void bookshelf(DeferredHolder<Block, ? extends Block> bookshelf, Supplier<Block> planks) {
+	private void bookshelf(DeferredHolder<Block, ? extends Block> bookshelf, Supplier<? extends Block> planks) {
 		this.simpleBlock(bookshelf.get(), this.models().cubeColumn(Util.name(bookshelf), this.blockTexture(bookshelf.get()), this.blockTexture(planks.get())));
 	}
 

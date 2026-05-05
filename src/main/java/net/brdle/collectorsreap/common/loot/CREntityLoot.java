@@ -2,33 +2,32 @@ package net.brdle.collectorsreap.common.loot;
 
 import net.brdle.collectorsreap.common.entity.CREntities;
 import net.brdle.collectorsreap.common.item.CRItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.stream.Stream;
 import org.jetbrains.annotations.NotNull;
 
 public class CREntityLoot extends EntityLootSubProvider {
-	public CREntityLoot() {
-		super(FeatureFlags.REGISTRY.allFlags());
+	public CREntityLoot(HolderLookup.Provider registries) {
+		super(FeatureFlags.REGISTRY.allFlags(), registries);
 	}
 
 	@Override
 	public void generate() {
 		this.add(CREntities.TIGER_PRAWN.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.TIGER_PRAWN.get())
-				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))));
+				.apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot())))));
 		this.add(CREntities.PLATINUM_BASS.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.PLATINUM_BASS.get())
-				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))));
+				.apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot())))));
 		this.add(CREntities.URCHIN.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.URCHIN.get()))));
 		this.add(CREntities.CHIEFTAIN_CRAB.get(), LootTable.lootTable());
@@ -38,6 +37,6 @@ public class CREntityLoot extends EntityLootSubProvider {
 
 	@Override
 	public @NotNull Stream<EntityType<?>> getKnownEntityTypes() {
-		return CREntities.ENTITIES.getEntries().stream().map(RegistryObject::get);
+		return CREntities.ENTITIES.getEntries().stream().map(DeferredHolder::get);
 	}
 }

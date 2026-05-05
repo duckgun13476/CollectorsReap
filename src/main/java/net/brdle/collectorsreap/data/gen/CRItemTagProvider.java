@@ -155,14 +155,8 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.TIGER_PRAWN.get());
 
 		// Farmer's Delight
-		this.tag(ModTags.WOODEN_CABINETS).add(CRBlocks.LUCUMA_CABINET.get().asItem());
 		this.tag(ModTags.WILD_CROPS_ITEM)
 			.add(CRBlocks.DRAGON_BUSH.get().asItem());
-		this.tag(ModTags.CABBAGE_ROLL_INGREDIENTS)
-			.addTag(CRItemTags.RAW_CRAB_MEAT)
-			.addTag(CRItemTags.RAW_CLAM)
-			.addTag(CRItemTags.RAW_PRAWN)
-			.addTag(CRItemTags.RAW_URCHIN);
 		this.tag(ModTags.DRINKS)
 			.addTag(CRItemTags.JUICES)
 			.addTag(CRItemTags.FERMENTED_DRINKS)

@@ -6,6 +6,8 @@ import net.brdle.collectorsreap.common.block.PomegranateBushBlock;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
@@ -30,8 +32,8 @@ import java.util.Collections;
 import org.jetbrains.annotations.NotNull;
 
 public class CRBlockLoot extends BlockLootSubProvider {
-	public CRBlockLoot() {
-		super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags());
+	public CRBlockLoot(HolderLookup.Provider registries) {
+		super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), registries);
 	}
 
 	private static final float[] NORMAL_LEAVES_SAPLING_CHANCES = new float[]{0.05F, 0.0625F, 0.083333336F, 0.1F};
@@ -215,13 +217,13 @@ public class CRBlockLoot extends BlockLootSubProvider {
 			createLeavesDrops(block, CRBlocks.LUCUMA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)
 				.withPool(
 					LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-					.when(HAS_NO_SHEARS_OR_SILK_TOUCH)
+					.when(HAS_SHEARS.or(this.hasSilkTouch()).invert())
 					.add(applyExplosionDecay(block, LootItem.lootTableItem(CRItems.LUCUMA.get()))
-						.when(BonusLevelTableCondition.bonusLevelFlatChance(Enchantments.BLOCK_FORTUNE, 0.04F, 0.05F, 0.06F, 0.07F, 0.25F))
+						.when(BonusLevelTableCondition.bonusLevelFlatChance(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), 0.04F, 0.05F, 0.06F, 0.07F, 0.25F))
 				)));
 		this.leafPile(CRBlocks.LUCUMA_LEAF_PILE.get());
 		this.dropSelf(CRBlocks.LUCUMA_CABINET.get());
-		this.add(CRBlocks.LUCUMA_BEEHIVE.get(), CRBlockLoot::createBeeHiveDrop);
+		this.add(CRBlocks.LUCUMA_BEEHIVE.get(), this::createBeeHiveDrop);
 		this.dropSelf(CRBlocks.LUCUMA_LADDER.get());
 		this.bookshelf(CRBlocks.LUCUMA_BOOKSHELF.get());
 		this.dropWhenSilkTouch(CRBlocks.CHISELED_LUCUMA_BOOKSHELF.get());
@@ -242,7 +244,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 	}
 
 	private void leafPile(Block block) {
-		this.add(block, b -> createMultifaceBlockDrops(b, MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.SHEARS))));
+		this.add(block, b -> createMultifaceBlockDrops(b, MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))));
 	}
 
 	private void bookshelf(Block block) {
@@ -261,7 +263,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 					reg != CRBlocks.HEARTPETALS_CROP
 				);
 			})
-			.map(RegistryObject::get)
+			.map(reg -> (Block) reg.get())
 			::iterator;
 	}
 

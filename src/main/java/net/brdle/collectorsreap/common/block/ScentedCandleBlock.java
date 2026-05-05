@@ -33,6 +33,7 @@ import java.util.function.ToIntFunction;
 
 @SuppressWarnings("deprecation")
 public class ScentedCandleBlock extends AbstractCandleBlock implements SimpleWaterloggedBlock {
+	public static final MapCodec<ScentedCandleBlock> CODEC = simpleCodec(ScentedCandleBlock::new);
 	public static final BooleanProperty LIT = AbstractCandleBlock.LIT;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final ToIntFunction<BlockState> LIGHT_EMISSION = (c) -> c.getValue(LIT) ? 3 : 0;
@@ -50,8 +51,8 @@ public class ScentedCandleBlock extends AbstractCandleBlock implements SimpleWat
 	}
 
 	@Override
-	protected MapCodec<? extends AbstractCandleBlock> codec() {
-		return null;
+	protected MapCodec<ScentedCandleBlock> codec() {
+		return CODEC;
 	}
 
 	private @NotNull InteractionResult useCandle(@NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {

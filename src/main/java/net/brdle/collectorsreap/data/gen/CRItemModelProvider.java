@@ -331,7 +331,7 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 	}
 
 	private void blockItem(DeferredHolder<Block, ? extends Block> block, String path) {
-		this.getBuilder(BlueprintBlockStateProvider.name(block.get())).parent(new ModelFile.UncheckedModelFile(new ResourceLocation(this.modid, "block/" + path)));
+		this.getBuilder(BlueprintBlockStateProvider.name(block.get())).parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath(this.modid, "block/" + path)));
 	}
 
 	private void flatBlock(DeferredHolder<?, ?> blockItem, String blockPath) {
@@ -357,8 +357,8 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 			).end();
 	}
 
-	private void otherTexture(DeferredHolder<ItemLike, ? extends ItemLike> item, DeferredHolder<ItemLike, ? extends ItemLike> textureItem) {
-		this.item(item, Util.name(textureItem), "generated");
+	private void otherTexture(DeferredHolder<?, ?> item, DeferredHolder<?, ?> textureItem) {
+		this.withExistingParent(Util.name(item), "item/generated").texture("layer0", resourceItem(textureItem));
 	}
 
 	public static ResourceLocation resourceItem(String path) {

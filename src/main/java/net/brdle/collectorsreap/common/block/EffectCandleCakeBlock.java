@@ -2,8 +2,10 @@ package net.brdle.collectorsreap.common.block;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -37,6 +39,11 @@ import net.brdle.collectorsreap.compat.CRForgeTags;
 import java.util.Map;
 
 public class EffectCandleCakeBlock extends AbstractCandleBlock {
+	public static final MapCodec<EffectCandleCakeBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+		BuiltInRegistries.BLOCK.byNameCodec().fieldOf("cake").forGetter(EffectCandleCakeBlock::getCake),
+		BuiltInRegistries.BLOCK.byNameCodec().fieldOf("candle").forGetter(EffectCandleCakeBlock::getCandle),
+		propertiesCodec()
+	).apply(instance, EffectCandleCakeBlock::new));
 
 	protected static final VoxelShape CAKE_SHAPE = Block.box(1D, 0D, 1D, 15D, 8D, 15D);
 	protected static final VoxelShape CANDLE_SHAPE = Block.box(7D, 8D, 7D, 9D, 14D, 9D);
@@ -44,12 +51,14 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 	private static final Iterable<Vec3> PARTICLE_OFFSETS = ImmutableList.of(new Vec3(0.5D, 1D, 0.5D));
 	private static final Map<Pair<Block, Block>, Block> BY_CAKE_CANDLE = Maps.newHashMap();
 	private final EffectCakeBlock cake;
+	private final Block candle;
 
 	public EffectCandleCakeBlock(Block cake, Block candle, Properties prop) {
 		super(prop);
 		this.registerDefaultState(this.stateDefinition.any().setValue(LIT, Boolean.FALSE));
 		BY_CAKE_CANDLE.put(Pair.of(cake, candle), this);
 		this.cake = (EffectCakeBlock) cake;
+		this.candle = candle;
 	}
 
 	private static boolean candleHit(BlockHitResult pHit) {
@@ -70,9 +79,13 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 		return cake;
 	}
 
+	public Block getCandle() {
+		return candle;
+	}
+
 	@Override
-	protected MapCodec<? extends AbstractCandleBlock> codec() {
-		return null;
+	protected MapCodec<EffectCandleCakeBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

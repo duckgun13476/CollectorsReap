@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -43,7 +44,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.addTag(BlockTags.DIRT)
 			.addTag(CRBlockTags.CROPS_PLANTABLE_ON);
 		this.tag(CRBlockTags.DRAGON_FRUIT_SPAWNABLE_ON)
-			.addTag(Tags.Blocks.SAND_RED);
+			.addTag(Tags.Blocks.SANDS_RED);
 		this.tag(CRBlockTags.STYGIAN_POMEGRANATE_GROWABLE_ON)
 			.addOptional(Modid.MND.rl("resurgent_soil"))
 			.addOptional(Modid.MND.rl("resurgent_soil_farmland"))
@@ -53,7 +54,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.addTag(BlockTags.NYLIUM);
 		this.tag(CRBlockTags.CRAB_SPAWNABLE_ON)
 			.addTag(BlockTags.SAND)
-			.addTag(Tags.Blocks.GRAVEL)
+			.addTag(Tags.Blocks.GRAVELS)
 			.add(Blocks.WATER)
 			.add(Blocks.CLAY)
 			.addOptionalTag(Modid.Q.rl("crab_spawnable"))
@@ -72,7 +73,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 		// Minecraft
 		CRBlocks.HELPER.getDeferredRegister().getEntries()
 			.stream()
-			.map(RegistryObject::get)
+			.map(reg -> (Block) reg.get())
 			.filter(b -> b instanceof EffectCandleCakeBlock)
 			.forEach(b -> this.tag(BlockTags.CANDLE_CAKES).add(b));
 		this.tag(BlockTags.LOGS_THAT_BURN).addTag(CRBlockTags.LUCUMA_LOGS);
