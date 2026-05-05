@@ -17,7 +17,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -123,7 +123,7 @@ public class CRLootModifierProvider extends LootModifierProvider {
 			));
 	}
 
-	private LootItemCondition.Builder enabled(RegistryObject<? extends ItemLike> feature) {
+	private LootItemCondition.Builder enabled(DeferredHolder<ItemLike, ? extends ItemLike> feature) {
 		return LootItemEnabledCondition.enabled(feature);
 	}
 }

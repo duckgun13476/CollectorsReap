@@ -20,7 +20,7 @@ public class UrchinDart extends AbstractArrow {
 	}
 
 	public UrchinDart(LivingEntity shooter, Level level) {
-		super(CREntities.URCHIN_DART.get(), shooter, level);
+		super(CREntities.URCHIN_DART.get(), shooter, level, new ItemStack(CRItems.URCHIN_DART.get()), null);
 	}
 
 	@Override
@@ -41,6 +41,11 @@ public class UrchinDart extends AbstractArrow {
 
 	@Override
 	public @NotNull ItemStack getPickupItem() {
+		return new ItemStack(CRItems.URCHIN_DART.get());
+	}
+
+	@Override
+	protected @NotNull ItemStack getDefaultPickupItem() {
 		return new ItemStack(CRItems.URCHIN_DART.get());
 	}
 

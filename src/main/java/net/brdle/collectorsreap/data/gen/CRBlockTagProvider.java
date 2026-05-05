@@ -11,12 +11,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.BlockTagsProvider;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import net.brdle.collectorsreap.compat.CRForgeTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
@@ -172,7 +172,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.addTag(CRBlockTags.STORAGE_BLOCKS_PINK_DRAGON_FRUIT)
 			.addTag(CRBlockTags.STORAGE_BLOCKS_LUCUMA)
 			.addTag(CRBlockTags.STORAGE_BLOCKS_GILDED_LUCUMA);
-		this.tag(ForgeTags.MINEABLE_WITH_KNIFE)
+		this.tag(CRForgeTags.MINEABLE_WITH_KNIFE)
 			.add(CRBlocks.PORTOBELLO_QUICHE.get())
 			.add(CRBlocks.LIME_PIE.get())
 			.add(CRBlocks.LIME_CAKE.get())

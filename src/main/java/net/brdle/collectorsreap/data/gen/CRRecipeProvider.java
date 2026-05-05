@@ -19,13 +19,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.crafting.ConditionalRecipe;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.ConditionalRecipe;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import net.brdle.collectorsreap.compat.CRForgeTags;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 import java.util.function.Consumer;
 
@@ -54,72 +54,72 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		// Cooking Pot
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PORTOBELLO_RISOTTO.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.addIngredient(ForgeTags.GRAIN_RICE)
-				.addIngredient(ForgeTags.MILK)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.GRAIN_RICE)
+				.addIngredient(CRForgeTags.MILK)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_risotto", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.PORTOBELLO_RISOTTO));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PORTOBELLO_RICE_SOUP.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.addIngredient(ForgeTags.GRAIN_RICE)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.VEGETABLES_CARROT)
+				.addIngredient(CRForgeTags.GRAIN_RICE)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_CARROT)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_rice_soup", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.PORTOBELLO_RICE_SOUP));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.STUFFED_PORTOBELLO_CAP.get(), 1, 200, 1F, CRItems.BAKED_PORTOBELLO_CAP.get())
 				.addIngredient(Items.BROWN_MUSHROOM)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/stuffed_portobello_cap", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.STUFFED_PORTOBELLO_CAP));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PORTOBELLO_PASTA.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
 				.addIngredient(Items.BROWN_MUSHROOM)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.MILK)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_pasta", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.PORTOBELLO_PASTA));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PINK_NOODLES.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.PINK_DRAGON_FRUIT.get())
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
-				.addIngredient(ForgeTags.VEGETABLES_CARROT)
-				.addIngredient(ForgeTags.VEGETABLES_BEETROOT)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.VEGETABLES_CARROT)
+				.addIngredient(CRForgeTags.VEGETABLES_BEETROOT)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/pink_noodles", finished, enabled(CRItems.PINK_DRAGON_FRUIT), enabled(CRItems.PINK_NOODLES));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.DRAGON_STEW.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.PINK_DRAGON_FRUIT.get())
-				.addIngredient(ForgeTags.RAW_PORK)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
-				.addIngredient(ForgeTags.VEGETABLES_CARROT)
+				.addIngredient(CRForgeTags.RAW_PORK)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_CARROT)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/dragon_stew", finished, enabled(CRItems.PINK_DRAGON_FRUIT), enabled(CRItems.DRAGON_STEW));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.LUCUMA_GAZPACHO.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.FRUITS_LUCUMA)
 				.addIngredient(ModItems.PUMPKIN_SLICE.get())
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
 			"food/lucuma_gazpacho", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_GAZPACHO));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.HONEY_LIME_CHICKEN.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.RAW_CHICKEN)
+				.addIngredient(CRForgeTags.RAW_CHICKEN)
 				.addIngredient(Items.HONEY_BOTTLE)
 				.addIngredient(CRItemTags.FRUITS_LIME)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.GRAIN_RICE)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.GRAIN_RICE)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/honey_lime_chicken", finished, enabled(CRItems.HONEY_LIME_CHICKEN));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.MEDITERRANEAN_SALMON.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.RAW_FISHES_SALMON)
+				.addIngredient(CRForgeTags.RAW_FISHES_SALMON)
 				.addIngredient(CRItems.LIME_SLICE.get())
-				.addIngredient(ForgeTags.VEGETABLES_POTATO)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_POTATO)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_lime_slice", has(CRItems.LIME_SLICE.get())),
 			"food/mediterranean_salmon", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_SLICE), enabled(CRItems.MEDITERRANEAN_SALMON));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POTATO_FRITTERS.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.VEGETABLES_POTATO)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_POTATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(CRItemTags.FRUITS_LIME)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/potato_fritters", finished, enabled(CRItems.LIME), enabled(CRItems.POTATO_FRITTERS));
@@ -136,17 +136,17 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/crimson_carrot_roast", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.CRIMSON_CARROT_ROAST));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POMEGRANATE_MUTTON.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.RAW_MUTTON)
+				.addIngredient(CRForgeTags.RAW_MUTTON)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.WARPED_FUNGUS)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/pomegranate_mutton", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_MUTTON));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POMEGRANATE_PORK.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.RAW_PORK)
+				.addIngredient(CRForgeTags.RAW_PORK)
 				.addIngredient(Items.HONEY_BOTTLE)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.CARROT)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/pomegranate_pork", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_PORK));
@@ -154,22 +154,22 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.addIngredient(CRItemTags.RAW_HOGLIN)
 				.addIngredient(Items.HONEY_BOTTLE)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.CARROT)
 				.unlockedBy("has_raw_hoglin", has(CRItemTags.RAW_HOGLIN)),
 			"food/pomegranate_pork_from_hoglin", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_PORK), not(tagEmpty(CRItemTags.RAW_HOGLIN)));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POMEGRANATE_CHICKEN.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.RAW_CHICKEN)
+				.addIngredient(CRForgeTags.RAW_CHICKEN)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.CRIMSON_FUNGUS)
 				.addIngredient(Items.WARPED_FUNGUS)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/pomegranate_chicken", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_CHICKEN));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POMEGRANATE_CUSTARD.get(), 1, 200, 1F, Items.GLASS_BOTTLE)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.MILK)
 				.addIngredient(Tags.Items.EGGS)
 				.addIngredient(Items.SUGAR)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
@@ -189,58 +189,58 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/spicy_grenadine_jelly", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.SPICY_GRENADINE_JELLY), not(tagEmpty(CRItemTags.HOT_NETHER_FRUITS)));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CHIEFTAIN_CRAB.get(), 1, 600, 6F, Items.BOWL)
 				.addIngredient(CRItems.CHIEFTAIN_CRAB_BUCKET.get())
-				.addIngredient(ForgeTags.VEGETABLES_CARROT)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_CARROT)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
 				.addIngredient(Items.DRIED_KELP)
 				.unlockedBy("has_crab_bucket", has(CRItems.CHIEFTAIN_CRAB_BUCKET.get())),
 			"food/chieftain_crab", finished, enabled(CRItems.CHIEFTAIN_CRAB));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CRAB_LASAGNA.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(ModItems.TOMATO_SAUCE.get())
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
 				.addIngredient(Ingredient.of(CRItemTags.COOKED_CRAB_MEAT), 2)
 				.unlockedBy("has_cooked_crab", has(CRItemTags.COOKED_CRAB_MEAT)),
 			"food/crab_lasagna", finished, enabled(CRItems.CRAB_LASAGNA));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CRAB_NOODLES.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(Ingredient.of(CRItemTags.COOKED_CRAB_MEAT), 2)
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
-				.addIngredient(ForgeTags.MILK)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
-				.addIngredient(ForgeTags.VEGETABLES_ONION),
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.MILK)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION),
 			"food/crab_noodles", finished, enabled(CRItems.CRAB_NOODLES));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.BUTTERED_LEGS.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.CHIEFTAIN_LEG.get(), 3)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.MILK)
 				.unlockedBy("has_chieftain_leg", has(CRItems.CHIEFTAIN_LEG.get())),
 			"food/buttered_legs", finished, enabled(CRItems.BUTTERED_LEGS));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CLAM_CHOWDER.get(), 1, 200, 1F, Items.BREAD)
 				.addIngredient(CRItemTags.RAW_CLAM)
-				.addIngredient(ForgeTags.MILK)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.MILK)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.DRIED_KELP)
 				.unlockedBy("has_clam_meat", has(CRItems.CLAM_MEAT.get())),
 			"food/clam_chowder", finished, enabled(CRItems.CLAM_CHOWDER));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CLAM_PASTA.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.RAW_CLAM)
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.MILK)
 				.addIngredient(Tags.Items.EGGS)
-				.addIngredient(ForgeTags.VEGETABLES_TOMATO)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.VEGETABLES_TOMATO)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_clam_meat", has(CRItems.CLAM_MEAT.get())),
 			"food/clam_pasta", finished, enabled(CRItems.CLAM_PASTA));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CLAM_MEATBALL_STEW.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.RAW_CLAM)
 				.addIngredient(ModItems.MINCED_BEEF.get())
 				.addIngredient(ModItems.TOMATO_SAUCE.get())
-				.addIngredient(ForgeTags.VEGETABLES_CARROT)
+				.addIngredient(CRForgeTags.VEGETABLES_CARROT)
 				.unlockedBy("has_clam_meat", has(CRItems.CLAM_MEAT.get())),
 			"food/clam_meatball_stew", finished, enabled(CRItems.CLAM_MEATBALL_STEW));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PRAWN_NOODLES.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.COOKED_PRAWN)
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
-				.addIngredient(ForgeTags.VEGETABLES_ONION)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.VEGETABLES_ONION)
 				.addIngredient(Items.DRIED_KELP)
 				.unlockedBy("has_cooked_prawn", has(CRItemTags.COOKED_PRAWN)),
 			"food/prawn_noodles", finished, enabled(CRItems.PRAWN_NOODLES));
@@ -253,32 +253,32 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/salmon_wrapped_prawn", finished, enabled(CRItems.SALMON_WRAPPED_PRAWN), enabled(CRItems.LIME_SLICE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PRAWN_STEW.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.COOKED_PRAWN)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.MILK)
 				.addIngredient(Tags.Items.EGGS)
-				.addIngredient(ForgeTags.VEGETABLES_POTATO)
+				.addIngredient(CRForgeTags.VEGETABLES_POTATO)
 				.unlockedBy("has_cooked_prawn", has(CRItemTags.COOKED_PRAWN)),
 			"food/prawn_stew", finished, enabled(CRItems.PRAWN_STEW));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PLATINUM_BASS_STEW.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.PLATINUM_BASS_HEAD.get())
 				.addIngredient(CRItems.PLATINUM_BASS_SLICE.get())
-				.addIngredient(ForgeTags.GRAIN_RICE)
+				.addIngredient(CRForgeTags.GRAIN_RICE)
 				.addIngredient(CRItems.LIME_SLICE.get())
 				.unlockedBy("has_platinum_bass_head", has(CRItems.PLATINUM_BASS_HEAD.get())),
 			"food/platinum_bass_stew", finished, enabled(CRItems.PLATINUM_BASS_STEW), enabled(CRItems.LIME_SLICE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CREAM_CHEESE.get(), 1, 12000, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.MILK)
+				.addIngredient(CRForgeTags.MILK)
 				.addIngredient(Ingredient.of(CRItemTags.FRUITS_LIME), 2)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/cream_cheese", finished, not(modLoaded(Modid.BC.get())), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CARBONARA_PASTA.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(ModItems.BACON.get())
-				.addIngredient(ForgeTags.PASTA_RAW_PASTA)
+				.addIngredient(CRForgeTags.PASTA_RAW_PASTA)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Tags.Items.MUSHROOMS)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/carbonara_pasta", finished, enabled(CRItems.CARBONARA_PASTA), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.STUFFED_PASTA_SHELLS.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(ModItems.TOMATO_SAUCE.get())
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Tags.Items.MUSHROOMS)
@@ -292,48 +292,48 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_bullet_pepper", has(CRItemTags.VEGETABLES_BULLET_PEPPER)),
 			"food/bullet_pepper_popper", finished, modLoaded(Modid.MND.get()), not(tagEmpty(CRItemTags.VEGETABLES_BULLET_PEPPER)), enabled(CRItems.BULLET_PEPPER_POPPER), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR, 2)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/cannoli", finished, enabled(CRItems.CANNOLI), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.LUCUMA_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.FRUITS_LUCUMA)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/lucuma_cannoli", finished, enabled(CRItems.LUCUMA_CANNOLI), enabled(CRItems.CANNOLI), enabled(CRItems.LUCUMA), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.COFFEE_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.COFFEE_BEANS)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/coffee_cannoli", finished, modLoaded(Modid.FR.get()), not(tagEmpty(CRItemTags.COFFEE_BEANS)), enabled(CRItems.COFFEE_CANNOLI), enabled(CRItems.CANNOLI), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CHOCOLATE_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.CHOCOLATE_BAR)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/chocolate_cannoli", finished, modLoaded(Modid.N.get()), not(tagEmpty(CRItemTags.CHOCOLATE_BAR)), enabled(CRItems.CHOCOLATE_CANNOLI), enabled(CRItems.CANNOLI), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.MINT_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.MINT_LEAVES)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/mint_cannoli", finished, modLoaded(Modid.N.get()), not(tagEmpty(CRItemTags.MINT_LEAVES)), enabled(CRItems.MINT_CANNOLI), enabled(CRItems.CANNOLI), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.STRAWBERRY_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.FRUITS_STRAWBERRY)
 				.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/strawberry_cannoli", finished, modLoaded(Modid.N.get()), not(tagEmpty(CRItemTags.FRUITS_STRAWBERRY)), enabled(CRItems.STRAWBERRY_CANNOLI), enabled(CRItems.CANNOLI), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.VANILLA_CANNOLI.get(), 1, 200, 1F)
-				.addIngredient(ForgeTags.DOUGH)
+				.addIngredient(CRForgeTags.DOUGH)
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(CRItemTags.DRIED_VANILLA_PODS)
@@ -344,9 +344,9 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PRAWN_SPREAD.get())
 			.requires(CRItemTags.CHEESE_MILD_CREAM)
 			.requires(CRItemTags.COOKED_PRAWN)
-			.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-			.requires(ForgeTags.VEGETABLES_TOMATO)
-			.requires(ForgeTags.VEGETABLES_ONION)
+			.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+			.requires(CRForgeTags.VEGETABLES_TOMATO)
+			.requires(CRForgeTags.VEGETABLES_ONION)
 			.requires(Items.BOWL)
 			.unlockedBy("has_cream_cheese", has(CRItemTags.CHEESE_MILD_CREAM)),
 			"food/prawn_spread", finished, enabled(CRItems.PRAWN_SPREAD), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
@@ -450,39 +450,39 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/dragons_passion", finished, enabled(CRItems.DRAGONS_PASSION), modLoaded("atmospheric"), not(tagEmpty(CRItemTags.PASSION_FRUIT)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_WRAP.get())
-				.requires(ForgeTags.BREAD)
+				.requires(CRForgeTags.BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.requires(ForgeTags.VEGETABLES_ONION)
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_CARROT)
+				.requires(CRForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_CARROT)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_wrap", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.PORTOBELLO_WRAP), tagEmpty(CRItemTags.TORTILLA));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_WRAP.get())
 				.requires(CRItemTags.TORTILLA)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.requires(ForgeTags.VEGETABLES_ONION)
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_CARROT)
+				.requires(CRForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_CARROT)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_wrap_from_tortilla", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.PORTOBELLO_WRAP), not(tagEmpty(CRItemTags.TORTILLA)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_BURGER.get())
-				.requires(ForgeTags.BREAD)
+				.requires(CRForgeTags.BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_burger", finished, enabled(CRItems.PORTOBELLO_BURGER), tagEmpty(CRItemTags.BURGER_BUN));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_BURGER.get())
 				.requires(CRItemTags.BURGER_BUN)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_burger_from_bun", finished, enabled(CRItems.PORTOBELLO_BURGER), not(tagEmpty(CRItemTags.BURGER_BUN)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_BREAD.get())
-				.requires(ForgeTags.DOUGH)
+				.requires(CRForgeTags.DOUGH)
 				.requires(CRItemTags.FRUITS_LUCUMA)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
@@ -490,8 +490,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_PUDDING.get())
 				.requires(CRItemTags.FRUITS_LUCUMA)
 				.requires(Items.SUGAR)
-				.requires(ForgeTags.EGGS)
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.EGGS)
+				.requires(CRForgeTags.MILK)
 				.requires(Items.GLASS_BOTTLE)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
 			"food/lucuma_pudding", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_PUDDING));
@@ -503,7 +503,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/limeade", finished, enabled(CRItems.LIMEADE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.BERRY_LIMEADE.get())
 				.requires(CRItems.LIMEADE.get(), 1)
-				.requires(Ingredient.of(ForgeTags.BERRIES), 2)
+				.requires(Ingredient.of(CRForgeTags.BERRIES), 2)
 				.unlockedBy("has_limeade", has(CRItems.LIMEADE.get())),
 			"food/berry_limeade", finished, enabled(CRItems.BERRY_LIMEADE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_LIMEADE.get())
@@ -530,30 +530,30 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/salmon_tartare", finished, enabled(CRItems.LIME), enabled(CRItems.SALMON_TARTARE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.COD_CEVICHE.get())
-				.requires(ForgeTags.RAW_FISHES_COD)
+				.requires(CRForgeTags.RAW_FISHES_COD)
 				.requires(CRItems.LIME_SLICE.get())
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.requires(Items.BOWL)
 				.unlockedBy("has_lime_slice", has(CRItems.LIME_SLICE.get())),
 			"food/cod_ceviche", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_SLICE), enabled(CRItems.COD_CEVICHE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.DELUXE_SALAD.get())
 				.requires(Items.APPLE)
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
 				.requires(Items.MELON_SLICE)
 				.requires(CRItemTags.FRUITS_POMEGRANATE)
 				.requires(CRItemTags.FRUITS_LIME)
 				.requires(Items.SWEET_BERRIES)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
 				.requires(Items.BOWL)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/deluxe_salad", finished, enabled(CRItems.DELUXE_SALAD));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_BEAN_SALAD.get())
 				.requires(CRItemTags.FRUITS_POMEGRANATE)
 				.requires(CRItemTags.ROASTED_ADZUKI_BEANS)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.requires(Items.BOWL)
 				.unlockedBy("has_pomegranate", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/pomegranate_bean_salad", finished, enabled(CRItems.POMEGRANATE_BEAN_SALAD), not(tagEmpty(CRItemTags.ROASTED_ADZUKI_BEANS)), modLoaded("neapolitan"));
@@ -563,8 +563,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_pomegranate_seeds", has(CRItemTags.SEEDS_POMEGRANATE)),
 			"food/chocolate_arils", finished, enabled(CRItems.CHOCOLATE_ARILS), not(tagEmpty(CRItemTags.CHOCOLATE_BAR)), modLoaded("neapolitan"));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.STRAWBERRY_JAM_BUN.get())
-				.requires(ForgeTags.DOUGH)
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.DOUGH)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.FRUITS_LIME)
 				.requires(Ingredient.of(CRItemTags.FRUITS_STRAWBERRY), 2)
 				.unlockedBy("has_strawberries", has(CRItemTags.FRUITS_STRAWBERRY)),
@@ -576,12 +576,12 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_cooked_crab", has(CRItemTags.COOKED_CRAB_MEAT)),
 			"food/big_rice_ball", finished, enabled(CRItems.BIG_RICE_BALL));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LAND_AND_SEA_BURGER.get())
-				.requires(ForgeTags.BREAD)
+				.requires(CRForgeTags.BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(ModItems.BEEF_PATTY.get())
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_chieftain_claw", has(CRItems.CHIEFTAIN_CLAW.get())),
 			"food/land_and_sea_burger", finished, enabled(CRItems.LAND_AND_SEA_BURGER), tagEmpty(CRItemTags.BURGER_BUN));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LAND_AND_SEA_BURGER.get())
@@ -589,8 +589,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(ModItems.BEEF_PATTY.get())
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_chieftain_claw", has(CRItems.CHIEFTAIN_CLAW.get())),
 			"food/land_and_sea_burger_from_bun", finished, enabled(CRItems.LAND_AND_SEA_BURGER), not(tagEmpty(CRItemTags.BURGER_BUN)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.CLAM_ROLL.get())
@@ -610,20 +610,20 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_raw_prawn", has(CRItemTags.RAW_PRAWN)),
 			"food/prawn_roll", finished, enabled(CRItems.PRAWN_ROLL));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PRAWN_PO_BOY.get())
-				.requires(ForgeTags.BREAD)
+				.requires(CRForgeTags.BREAD)
 				.requires(CRItemTags.COOKED_PRAWN)
 				.requires(Tags.Items.EGGS)
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.unlockedBy("has_cooked_prawn", has(CRItemTags.COOKED_PRAWN)),
 			"food/prawn_po_boy", finished, enabled(CRItems.PRAWN_PO_BOY));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PRAWN_CEVICHE.get())
 				.requires(CRItemTags.COOKED_PRAWN)
 				.requires(CRItems.LIME_SLICE.get())
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.requires(Items.BOWL)
 				.unlockedBy("has_cooked_prawn", has(CRItemTags.COOKED_PRAWN)),
 			"food/prawn_ceviche", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_SLICE), enabled(CRItems.PRAWN_CEVICHE));
@@ -631,14 +631,14 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.requires(ModItems.SALMON_SLICE.get())
 				.requires(ModItems.COD_SLICE.get())
 				.requires(CRItems.PLATINUM_BASS_SLICE.get())
-				.requires(ForgeTags.SALAD_INGREDIENTS_CABBAGE)
-				.requires(ForgeTags.VEGETABLES_TOMATO)
-				.requires(ForgeTags.VEGETABLES_ONION)
+				.requires(CRForgeTags.SALAD_INGREDIENTS_CABBAGE)
+				.requires(CRForgeTags.VEGETABLES_TOMATO)
+				.requires(CRForgeTags.VEGETABLES_ONION)
 				.requires(Items.BOWL)
 				.unlockedBy("has_slice", has(CRItems.PLATINUM_BASS_SLICE.get())),
 			"food/fish_mix", finished, enabled(CRItems.FISH_MIX));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.SEA_WRAP.get())
-				.requires(ForgeTags.BREAD)
+				.requires(CRForgeTags.BREAD)
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(CRItemTags.RAW_CLAM)
 				.requires(CRItemTags.COOKED_PRAWN)
@@ -652,8 +652,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.requires(CRItemTags.TORTILLA)
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(CRItemTags.RAW_CLAM)
-				.requires(ForgeTags.COOKED_FISHES_COD)
-				.requires(ForgeTags.COOKED_FISHES_SALMON)
+				.requires(CRForgeTags.COOKED_FISHES_COD)
+				.requires(CRForgeTags.COOKED_FISHES_SALMON)
 				.requires(CRItemTags.COOKED_PRAWN)
 				.requires(Items.DRIED_KELP)
 				.requires(ModItems.COOKED_RICE.get())
@@ -698,11 +698,11 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bcn")
 				.pattern("bcn")
 				.pattern("mds")
-				.define('b', ForgeTags.BERRIES)
+				.define('b', CRForgeTags.BERRIES)
 				.define('c', CRItemTags.FRUITS_CITRUS)
 				.define('n', CRItemTags.COOKED_NUTS)
-				.define('m', ForgeTags.MILK)
-				.define('d', ForgeTags.DOUGH)
+				.define('m', CRForgeTags.MILK)
+				.define('d', CRForgeTags.DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_roasted_nuts", has(CRItemTags.COOKED_NUTS)),
 			"food/panettone", finished, enabled(CRItems.PANETTONE), not(tagEmpty(CRItemTags.COOKED_NUTS)));
@@ -710,11 +710,11 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bcn")
 				.pattern("bcn")
 				.pattern("mds")
-				.define('b', ForgeTags.BERRIES)
+				.define('b', CRForgeTags.BERRIES)
 				.define('c', CRItemTags.FRUITS_CITRUS)
 				.define('n', CRItemTags.NUTS)
-				.define('m', ForgeTags.MILK)
-				.define('d', ForgeTags.DOUGH)
+				.define('m', CRForgeTags.MILK)
+				.define('d', CRForgeTags.DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_nuts", has(CRItemTags.NUTS)),
 			"food/panettone_from_nuts", finished, enabled(CRItems.PANETTONE), tagEmpty(CRItemTags.COOKED_NUTS), not(tagEmpty(CRItemTags.NUTS)));
@@ -722,10 +722,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bbb")
 				.pattern("ccc")
 				.pattern("mds")
-				.define('b', ForgeTags.BERRIES)
+				.define('b', CRForgeTags.BERRIES)
 				.define('c', CRItemTags.FRUITS_CITRUS)
-				.define('m', ForgeTags.MILK)
-				.define('d', ForgeTags.DOUGH)
+				.define('m', CRForgeTags.MILK)
+				.define('d', CRForgeTags.DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_citrus", has(CRItemTags.FRUITS_CITRUS)),
 			"food/panettone_from_citrus", finished, enabled(CRItems.PANETTONE), tagEmpty(CRItemTags.NUTS));
@@ -738,8 +738,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("mcm")
 				.pattern("ere")
 				.define('p', CRItemTags.MUSHROOMS_PORTOBELLO)
-				.define('o', ForgeTags.VEGETABLES_ONION)
-				.define('m', ForgeTags.MILK)
+				.define('o', CRForgeTags.VEGETABLES_ONION)
+				.define('m', CRForgeTags.MILK)
 				.define('c', CRItemTags.CHEESE)
 				.define('e', Tags.Items.EGGS)
 				.define('r', ModItems.PIE_CRUST.get())
@@ -755,7 +755,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("scs")
 				.define('l', CRItemTags.FRUITS_LIME)
 				.define('s', Items.SUGAR)
-				.define('m', ForgeTags.MILK_BOTTLE)
+				.define('m', CRForgeTags.MILK_BOTTLE)
 				.define('c', ModItems.PIE_CRUST.get())
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/lime_pie", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_PIE));
@@ -774,8 +774,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/lime_pie_from_slices", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_PIE), enabled(CRItems.LIME_PIE_SLICE));
 		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LIME_COOKIE.get(), 8)
 				.requires(CRItemTags.FRUITS_LIME)
-				.requires(ForgeTags.GRAIN_WHEAT)
-				.requires(ForgeTags.GRAIN_WHEAT)
+				.requires(CRForgeTags.GRAIN_WHEAT)
+				.requires(CRForgeTags.GRAIN_WHEAT)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/lime_cookie", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_COOKIE));
 		wrap(shaped(RecipeCategory.FOOD, CRItems.LIME_CAKE.get())
@@ -783,10 +783,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wlw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', ForgeTags.MILK)
+				.define('m', CRForgeTags.MILK)
 				.define('l', CRItemTags.FRUITS_LIME)
 				.define('s', Items.SUGAR)
-				.define('w', ForgeTags.GRAIN_WHEAT)
+				.define('w', CRForgeTags.GRAIN_WHEAT)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/lime_cake", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_CAKE));
 		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LIME_CAKE.get(), 1)
@@ -798,10 +798,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wpw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', ForgeTags.MILK)
+				.define('m', CRForgeTags.MILK)
 				.define('p', CRItems.POMEGRANATE_SLICE.get())
 				.define('s', Items.SUGAR)
-				.define('w', ForgeTags.GRAIN_WHEAT)
+				.define('w', CRForgeTags.GRAIN_WHEAT)
 				.unlockedBy("has_pomegranate", has(CRItems.POMEGRANATE_SLICE.get())),
 			"food/pomegranate_cake", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_SLICE), enabled(CRItems.POMEGRANATE_CAKE));
 		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_CAKE.get(), 1)
@@ -813,10 +813,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wpw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', ForgeTags.MILK)
+				.define('m', CRForgeTags.MILK)
 				.define('p', CRItems.PINK_DRAGON_FRUIT.get())
 				.define('s', Items.SUGAR)
-				.define('w', ForgeTags.GRAIN_WHEAT)
+				.define('w', CRForgeTags.GRAIN_WHEAT)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/pink_dragon_fruit_cake", finished, enabled(CRItems.PINK_DRAGON_FRUIT), enabled(CRItems.PINK_DRAGON_FRUIT_CAKE));
 		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_CAKE.get(), 1)
@@ -828,10 +828,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wlw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', ForgeTags.MILK)
+				.define('m', CRForgeTags.MILK)
 				.define('l', CRItemTags.FRUITS_LUCUMA)
 				.define('s', Items.SUGAR)
-				.define('w', ForgeTags.GRAIN_WHEAT)
+				.define('w', CRForgeTags.GRAIN_WHEAT)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
 			"food/lucuma_cake", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_CAKE));
 		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_CAKE.get(), 1)
@@ -926,7 +926,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItemTags.FRUITS_LIME)
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
@@ -934,7 +934,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.LIME_ICE_CREAM.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.unlockedBy("has_lime_ice_cream", has(CRItems.LIME_ICE_CREAM.get())),
 			"food/lime_milkshake", finished, enabled(CRItems.LIME_ICE_CREAM), enabled(CRItems.LIME_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.LIME_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -948,7 +948,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.POMEGRANATE_SLICE.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_pomegranate", has(CRItems.POMEGRANATE_SLICE.get())),
@@ -956,7 +956,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.POMEGRANATE_ICE_CREAM.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.unlockedBy("has_pomegranate_ice_cream", has(CRItems.POMEGRANATE_ICE_CREAM.get())),
 			"food/pomegranate_milkshake", finished, enabled(CRItems.POMEGRANATE_ICE_CREAM), enabled(CRItems.POMEGRANATE_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.POMEGRANATE_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -970,7 +970,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.PINK_DRAGON_FRUIT.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
@@ -978,7 +978,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.unlockedBy("has_pink_dragon_fruit_ice_cream", has(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())),
 			"food/pink_dragon_fruit_milkshake", finished, enabled(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM), enabled(CRItems.PINK_DRAGON_FRUIT_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.PINK_DRAGON_FRUIT_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -992,7 +992,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.LUCUMA.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lucuma", has(CRItems.LUCUMA.get())),
@@ -1000,7 +1000,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.LUCUMA_ICE_CREAM.get())
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.unlockedBy("has_lucuma_ice_cream", has(CRItems.LUCUMA_ICE_CREAM.get())),
 			"food/lucuma_milkshake", finished, enabled(CRItems.LUCUMA_ICE_CREAM), enabled(CRItems.LUCUMA_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.LUCUMA_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -1016,7 +1016,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.requires(CRItems.LUCUMA.get())
 				.requires(CRItemTags.DRIED_VANILLA_PODS)
 				.requires(CRItemTags.FRUITS_STRAWBERRY)
-				.requires(ForgeTags.MILK)
+				.requires(CRForgeTags.MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lucuma", has(CRItems.LUCUMA.get())),
@@ -1282,7 +1282,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		return ShapedRecipeBuilder.shaped(category, returns);
 	}
 
-	private EnabledCondition enabled(RegistryObject<? extends ItemLike> item) {
+	private EnabledCondition enabled(DeferredHolder<ItemLike, ? extends ItemLike> item) {
 		return new EnabledCondition(Util.name(item));
 	}
 }

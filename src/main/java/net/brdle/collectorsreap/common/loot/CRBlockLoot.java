@@ -24,8 +24,8 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.Collections;
 import org.jetbrains.annotations.NotNull;
 
@@ -265,7 +265,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 			::iterator;
 	}
 
-	public void empty(RegistryObject<Block> block) {
+	public void empty(DeferredHolder<Block, ? extends Block> block) {
 		this.add(block.get(), LootTable.lootTable());
 	}
 }

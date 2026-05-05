@@ -22,7 +22,6 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 		return CRItems.DRAGON_FRUIT_SEEDS.get();
 	}
 
-	@Override
 	public @NotNull BlockState getPlant(@NotNull BlockGetter world, @NotNull BlockPos pos) {
 		return CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get().defaultBlockState();
 	}
@@ -51,7 +50,7 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
 		return true;
 	}
 

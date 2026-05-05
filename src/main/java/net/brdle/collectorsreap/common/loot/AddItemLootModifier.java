@@ -2,23 +2,24 @@ package net.brdle.collectorsreap.common.loot;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.brdle.collectorsreap.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraftforge.common.loot.IGlobalLootModifier;
-import net.minecraftforge.common.loot.LootModifier;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.common.loot.LootModifier;
 import org.jetbrains.annotations.NotNull;
 import java.util.function.Supplier;
 
 public class AddItemLootModifier extends LootModifier {
-	public static final Supplier<Codec<AddItemLootModifier>> CODEC = Suppliers.memoize(() ->
-		RecordCodecBuilder.create(inst -> codecStart(inst)
-			.and(ForgeRegistries.ITEMS.getCodec().fieldOf("item").forGetter(g -> g.item))
+	public static final Supplier<MapCodec<AddItemLootModifier>> CODEC = Suppliers.memoize(() ->
+		RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
+			.and(BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(g -> g.item))
 			.and(Codec.INT.fieldOf("minAmount").forGetter(g -> g.minAmount))
 			.and(Codec.INT.fieldOf("maxAmount").forGetter(g -> g.maxAmount))
 			.and(Codec.FLOAT.fieldOf("chance").forGetter(g -> g.chance))
@@ -51,7 +52,7 @@ public class AddItemLootModifier extends LootModifier {
 	}
 
 	@Override
-	public Codec<? extends IGlobalLootModifier> codec() {
+	public MapCodec<? extends IGlobalLootModifier> codec() {
 		return CRLootModifiers.ADD_ITEM.get();
 	}
 }

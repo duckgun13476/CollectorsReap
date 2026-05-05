@@ -9,6 +9,8 @@ import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.compat.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -27,19 +29,18 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.*;
 import java.util.function.Supplier;
-import net.minecraftforge.registries.tags.ITagManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,7 +52,7 @@ public class Util {
 	public static final UUID BLOCK_REACH = UUID.fromString("6ba3d68d-2e14-4b88-92c8-5a6796650af3");
 
 	public static ResourceLocation rl(@NotNull String modid, @NotNull String path) {
-		return new ResourceLocation(modid, path);
+		return ResourceLocation.fromNamespaceAndPath(modid, path);
 	}
 
 	public static ResourceLocation rl(@NotNull Modid modid, @NotNull String path) {
@@ -59,16 +60,14 @@ public class Util {
 	}
 
 	public static ResourceLocation rl(@NotNull String separated) {
-		return new ResourceLocation(separated);
+		return ResourceLocation.parse(separated);
 	}
 
 	public static ResourceLocation rl(ItemLike itemLike) {
 		if (itemLike instanceof Item item) {
-			IForgeRegistry<Item> reg = ForgeRegistries.ITEMS;
-			if (reg.containsValue(item)) return reg.getKey(item);
+			return BuiltInRegistries.ITEM.getKey(item);
 		} else if (itemLike instanceof Block block) {
-			IForgeRegistry<Block> reg = ForgeRegistries.BLOCKS;
-			if (reg.containsValue(block)) return reg.getKey(block);
+			return BuiltInRegistries.BLOCK.getKey(block);
 		}
 		return rl(EMPTY_STR, EMPTY_STR);
 	}
@@ -94,8 +93,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-		ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-		return tags != null && (!tags.isKnownTagName(tag) || tags.getTag(tag).isEmpty());
+		return BuiltInRegistries.ITEM.getTag(tag).map(named -> named.size() == 0).orElse(true);
 	}
 
 	// Returns true if tag has an entry or is null
@@ -103,8 +101,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-		ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-		return tags != null && tags.isKnownTagName(tag) && !tags.getTag(tag).isEmpty();
+		return BuiltInRegistries.ITEM.getTag(tag).map(named -> named.size() > 0).orElse(false);
 	}
 
 	public static String tagName(TagKey<?> tagKey) {
@@ -136,16 +133,16 @@ public class Util {
 	}
 
 	public static boolean itemExists(ResourceLocation location) {
-		return Mods.stringLoaded(location.getNamespace()) && ForgeRegistries.ITEMS.containsKey(location);
+		return Mods.stringLoaded(location.getNamespace()) && BuiltInRegistries.ITEM.containsKey(location);
 	}
 
 	public static boolean blockExists(ResourceLocation location) {
-		return Mods.stringLoaded(location.getNamespace()) && ForgeRegistries.BLOCKS.containsKey(location);
+		return Mods.stringLoaded(location.getNamespace()) && BuiltInRegistries.BLOCK.containsKey(location);
 	}
 
 	@Nullable
 	public static Item item(ResourceLocation rl) {
-		return ForgeRegistries.ITEMS.getValue(rl);
+		return BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
 	}
 
 	@Nullable
@@ -196,11 +193,11 @@ public class Util {
 
 	@Nullable
 	public static Block block(ResourceLocation rl) {
-		return ForgeRegistries.BLOCKS.getValue(rl);
+		return BuiltInRegistries.BLOCK.getOptional(rl).orElse(null);
 	}
 
 	public static boolean effectExists(ResourceLocation effect) {
-		return Mods.stringLoaded(effect.getNamespace()) && ForgeRegistries.MOB_EFFECTS.containsKey(effect);
+		return Mods.stringLoaded(effect.getNamespace()) && BuiltInRegistries.MOB_EFFECT.containsKey(effect);
 	}
 
 	@Nullable
@@ -216,7 +213,7 @@ public class Util {
 	public static MobEffect effect(ResourceLocation effLocation, MobEffect... backup) {
 		return (
 			effectExists(effLocation) ?
-			ForgeRegistries.MOB_EFFECTS.getValue(effLocation) :
+			BuiltInRegistries.MOB_EFFECT.getOptional(effLocation).orElse(null) :
 			getBackup(backup)
 		);
 	}
@@ -237,11 +234,12 @@ public class Util {
 
 	// Returns True if effect is removed
 	public static boolean removeEffect(@NotNull LivingEntity entity, @NotNull MobEffect effect) {
+		Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
 		if (
-			entity.hasEffect(effect) &&
-			!MinecraftForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effect)) // True if event is canceled
+			entity.hasEffect(holder) &&
+			!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, holder, null)).isCanceled() // True if event is canceled
 		) {
-			entity.removeEffect(effect);
+			entity.removeEffect(holder);
 			return true;
 		}
 		return false;
@@ -253,7 +251,7 @@ public class Util {
 
 	// Will not add if effect is null
 	public static void addEffect(LivingEntity entity, @Nullable MobEffect effect, int duration, int amp) {
-		if (effect != null) entity.addEffect(new MobEffectInstance(effect, duration, amp));
+		if (effect != null) entity.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect), duration, amp));
 	}
 
 	public static void addEffect(LivingEntity entity, String modid, String name, int duration, int amp, MobEffect... backup) {
@@ -269,7 +267,7 @@ public class Util {
 		return (
 			food == null ?
 			Collections.emptyList() :
-			food.getEffects().stream().map(Pair::getFirst).map(MobEffectInstance::new).toList()
+			food.effects().stream().map(FoodProperties.PossibleEffect::effect).map(MobEffectInstance::new).toList()
 		);
 	}
 
@@ -277,26 +275,30 @@ public class Util {
 		addEffects(entity, getFoodEffects(food));
 	}
 
-	public static List<MobEffect> getCurableEffects(@NotNull final LivingEntity entity) {
+	public static List<Holder<MobEffect>> getCurableEffects(@NotNull final LivingEntity entity) {
 		final Collection<MobEffectInstance> active = entity.getActiveEffects();
 		return active.stream()
 			.filter(instance ->
-				instance.getEffect().getCategory().equals(MobEffectCategory.HARMFUL) &&
-				instance.isCurativeItem(new ItemStack(Items.MILK_BUCKET))
+				instance.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL) &&
+				true
 			)
 			.map(MobEffectInstance::getEffect)
 			.toList();
 	}
 
 	public static void removeCurableEffects(@NotNull final LivingEntity entity) {
-		removeEffects(entity, getCurableEffects(entity));
+		for (Holder<MobEffect> effect : getCurableEffects(entity)) {
+			if (!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effect, null)).isCanceled()) {
+				entity.removeEffect(effect);
+			}
+		}
 	}
 
-	public static List<MobEffect> getBeneficialEffects(@NotNull final LivingEntity entity) {
+	public static List<Holder<MobEffect>> getBeneficialEffects(@NotNull final LivingEntity entity) {
 		final Collection<MobEffectInstance> active = entity.getActiveEffects();
 		return active.stream()
 			.map(MobEffectInstance::getEffect)
-			.filter(effect -> effect.getCategory().equals(MobEffectCategory.BENEFICIAL))
+			.filter(effect -> effect.value().getCategory().equals(MobEffectCategory.BENEFICIAL))
 			.toList();
 	}
 
@@ -313,7 +315,7 @@ public class Util {
 		return rl(itemLike).getPath();
 	}
 
-	public static String name(RegistryObject<?> reg) {
+	public static String name(DeferredHolder<?, ?> reg) {
 		return reg.getId().getPath();
 	}
 
@@ -334,7 +336,7 @@ public class Util {
 		return Ingredient.of(i.get());
 	}
 
-	public static ItemStack enchant(ItemStack stack, Enchantment enchantment, int level) {
+	public static ItemStack enchant(ItemStack stack, Holder<Enchantment> enchantment, int level) {
 		ItemStack enchanted = stack.copy();
 		enchanted.enchant(enchantment, level);
 		return enchanted;
@@ -358,11 +360,8 @@ public class Util {
 	}
 
 	public static boolean hasTagString(ItemStack stack, String key, String value) {
-		if (stack.hasTag()) {
-			CompoundTag tag = stack.getTag();
-			return tag != null && tag.contains(key) && tag.getString(key).equals(value);
-		}
-		return false;
+		CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+		return tag.contains(key) && tag.getString(key).equals(value);
 	}
 
 	public static boolean configEnabled(String feature) {

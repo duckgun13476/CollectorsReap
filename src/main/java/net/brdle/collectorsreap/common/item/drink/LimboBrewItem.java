@@ -2,6 +2,7 @@ package net.brdle.collectorsreap.common.item.drink;
 
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.compat.Modid;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,7 +27,7 @@ public class LimboBrewItem extends CompatDrinkable {
 	@Override
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {
 		super.affectConsumer(stack, level, consumer);
-		for (final MobEffect effect : Util.getBeneficialEffects(consumer)) {
+		for (final Holder<MobEffect> effect : Util.getBeneficialEffects(consumer)) {
 			if (consumer.hasEffect(effect)) {
 				final @NotNull MobEffectInstance current = Objects.requireNonNull(consumer.getEffect(effect));
 				final MobEffectInstance extended = new MobEffectInstance(
@@ -36,7 +37,8 @@ public class LimboBrewItem extends CompatDrinkable {
 					current.isVisible(),
 					current.showIcon()
 				);
-				if (Util.removeEffect(consumer, effect)) {
+				if (!net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(consumer, effect, null)).isCanceled()) {
+					consumer.removeEffect(effect);
 					consumer.forceAddEffect(extended, null);
 				}
 			}

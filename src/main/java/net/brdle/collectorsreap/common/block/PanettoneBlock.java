@@ -1,16 +1,17 @@
 package net.brdle.collectorsreap.common.block;
 
-import com.mojang.datafixers.util.Pair;
 import net.brdle.collectorsreap.common.config.CRConfig;
 import net.brdle.collectorsreap.data.CRMobEffectTags;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,11 +34,8 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.tags.ITagManager;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import net.neoforged.neoforge.event.EventHooks;
+import net.brdle.collectorsreap.compat.CRForgeTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import java.util.List;
 import java.util.function.Supplier;
@@ -84,10 +82,20 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+	protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+		InteractionResult result = this.usePanettone(state, level, pos, player, hand, hit);
+		return result == InteractionResult.PASS ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemInteractionResult.valueOf(result.name());
+	}
+
+	@Override
+	protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
+		return this.usePanettone(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+	}
+
+	private @NotNull InteractionResult usePanettone(@NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		ItemStack heldStack = player.getItemInHand(hand);
 		if (level.isClientSide()) {
-			if (heldStack.is(ForgeTags.TOOLS_KNIVES)) {
+			if (heldStack.is(CRForgeTags.TOOLS_KNIVES)) {
 				return cutSlice(level, pos, state, player);
 			}
 			if (this.consumeBite(level, pos, state, player) == InteractionResult.SUCCESS) {
@@ -97,7 +105,7 @@ public class PanettoneBlock extends Block {
 				return InteractionResult.CONSUME;
 			}
 		}
-		if (heldStack.is(ForgeTags.TOOLS_KNIVES)) {
+		if (heldStack.is(CRForgeTags.TOOLS_KNIVES)) {
 			return cutSlice(level, pos, state, player);
 		}
 		return this.consumeBite(level, pos, state, player);
@@ -112,22 +120,13 @@ public class PanettoneBlock extends Block {
 		} else {
 			ItemStack sliceStack = this.getSliceItem();
 			ItemStack sliceCopy = sliceStack.copy();
-			FoodProperties sliceFood = sliceStack.getItem().getFoodProperties();
+			FoodProperties sliceFood = sliceStack.getItem().getFoodProperties(sliceStack, player);
 
-			player.getFoodData().eat(sliceStack.getItem(), sliceStack);
-			// Fire an event for food-tracking mods like Spice of Life, but ignore the result.
-			ForgeEventFactory.onItemUseFinish(player, sliceCopy, 0, ItemStack.EMPTY);
-			if (this.getSliceItem().getItem().isEdible() && sliceFood != null) {
-				for (Pair<MobEffectInstance, Float> pair : sliceFood.getEffects()) {
-					if (
-						!level.isClientSide() &&
-						pair.getFirst() != null &&
-						level.getRandom().nextFloat() < pair.getSecond()
-					) {
-						player.addEffect(new MobEffectInstance(pair.getFirst()));
-					}
-				}
+			if (sliceFood != null) {
+				player.eat(level, sliceStack, sliceFood);
 			}
+			// Fire an event for food-tracking mods like Spice of Life, but ignore the result.
+			EventHooks.onItemUseFinish(player, sliceCopy, 0, ItemStack.EMPTY);
 
 			int bites = state.getValue(BITES);
 			if (bites < getMaxBites() - 1) {
@@ -185,7 +184,7 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull PathComputationType type) {
+	protected boolean isPathfindable(@NotNull BlockState state, @NotNull PathComputationType type) {
 		return false;
 	}
 
@@ -193,14 +192,12 @@ public class PanettoneBlock extends Block {
 		if (!consumer.level().isClientSide()) {
 			final int BUFF_LENGTH = CRConfig.PANETTONE_DURATION.get(); // Length in seconds
 			if (BUFF_LENGTH > 0) {
-				final IForgeRegistry<MobEffect> mobEffectRegistry = ForgeRegistries.MOB_EFFECTS;
-				final ITagManager<MobEffect> mobEffectTags = mobEffectRegistry.tags();
-				final List<MobEffect> buffs = mobEffectRegistry.getValues().stream()
+				final List<Holder.Reference<net.minecraft.world.effect.MobEffect>> buffs = BuiltInRegistries.MOB_EFFECT.holders()
 					.filter(effect -> (
-						!mobEffectTags.getTag(CRMobEffectTags.UNOBTAINABLE_FROM_PANETTONE).contains(effect) &&
+						!effect.is(CRMobEffectTags.UNOBTAINABLE_FROM_PANETTONE) &&
 						!consumer.hasEffect(effect) &&
-						effect.isBeneficial() &&
-						!effect.isInstantenous()
+						effect.value().isBeneficial() &&
+						!effect.value().isInstantenous()
 					)).toList();
 				if (buffs.isEmpty()) {
 					consumer.heal(1F);

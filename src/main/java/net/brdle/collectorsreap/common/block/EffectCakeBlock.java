@@ -1,7 +1,7 @@
 package net.brdle.collectorsreap.common.block;
 
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -21,8 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
-import java.util.Objects;
+import net.brdle.collectorsreap.compat.CRForgeTags;
 import java.util.function.Supplier;
 
 public class EffectCakeBlock extends CakeBlock {
@@ -35,13 +35,9 @@ public class EffectCakeBlock extends CakeBlock {
 	}
 
 	public static void addEatEffect(ItemStack pFood, Level pLevel, Player p) {
-		Item item = pFood.getItem();
-		if (item.isEdible() && pFood.getFoodProperties(p) != null) {
-			for (Pair<MobEffectInstance, Float> pair : Objects.requireNonNull(pFood.getFoodProperties(p)).getEffects()) {
-				if (!pLevel.isClientSide && pair.getFirst() != null && pLevel.random.nextFloat() < pair.getSecond()) {
-					p.addEffect(new MobEffectInstance(pair.getFirst()));
-				}
-			}
+		FoodProperties food = pFood.getFoodProperties(p);
+		if (food != null) {
+			p.eat(pLevel, pFood, food);
 		}
 	}
 
@@ -49,8 +45,7 @@ public class EffectCakeBlock extends CakeBlock {
 		return slice.get();
 	}
 
-	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+	private @NotNull InteractionResult useCake(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
 		ItemStack itemstack = player.getItemInHand(hand);
 		if (
 			itemstack.is(ItemTags.CANDLES) &&
@@ -68,7 +63,7 @@ public class EffectCakeBlock extends CakeBlock {
 			return InteractionResult.SUCCESS;
 		}
 		if (level.isClientSide()) {
-			if (itemstack.is(ForgeTags.TOOLS_KNIVES)) {
+			if (itemstack.is(CRForgeTags.TOOLS_KNIVES)) {
 				return cutSlice(level, pos, state, player);
 			}
 			if (eatSlice(level, pos, state, player).consumesAction()) {
@@ -78,10 +73,21 @@ public class EffectCakeBlock extends CakeBlock {
 				return InteractionResult.CONSUME;
 			}
 		}
-		if (itemstack.is(ForgeTags.TOOLS_KNIVES)) {
+		if (itemstack.is(CRForgeTags.TOOLS_KNIVES)) {
 			return cutSlice(level, pos, state, player);
 		}
 		return eatSlice(level, pos, state, player);
+	}
+
+	@Override
+	protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+		InteractionResult interactionResult = this.useCake(state, level, pos, player, hand, result);
+		return interactionResult == InteractionResult.PASS ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemInteractionResult.valueOf(interactionResult.name());
+	}
+
+	@Override
+	protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult result) {
+		return this.useCake(state, level, pos, player, InteractionHand.MAIN_HAND, result);
 	}
 
 	/**
@@ -94,7 +100,6 @@ public class EffectCakeBlock extends CakeBlock {
 		player.awardStat(Stats.EAT_CAKE_SLICE);
 		Item slice = this.getSlice();
 		ItemStack sliceStack = slice.getDefaultInstance();
-		player.getFoodData().eat(slice, sliceStack, player);
 		EffectCakeBlock.addEatEffect(sliceStack, level, player);
 		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 		int bites = state.getValue(BITES);

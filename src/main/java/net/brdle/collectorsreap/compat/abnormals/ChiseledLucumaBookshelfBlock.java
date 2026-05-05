@@ -2,6 +2,7 @@ package net.brdle.collectorsreap.compat.abnormals;
 
 import com.teamabnormals.blueprint.common.block.BlueprintChiseledBookShelfBlock;
 import net.minecraft.world.phys.Vec2;
+import java.util.OptionalInt;
 
 public class ChiseledLucumaBookshelfBlock extends BlueprintChiseledBookShelfBlock {
 	public ChiseledLucumaBookshelfBlock(Properties properties) {
@@ -9,8 +10,8 @@ public class ChiseledLucumaBookshelfBlock extends BlueprintChiseledBookShelfBloc
 	}
 
 	@Override
-	public int getHitSlot(Vec2 vec2) {
-		return (getSection(vec2.y) * 2) + (vec2.x <= 0.5F ? 0 : 1);
+	public OptionalInt getHitSlot(Vec2 vec2) {
+		return OptionalInt.of((getSection(vec2.y) * 2) + (vec2.x <= 0.5F ? 0 : 1));
 	}
 
 	public static int getSection(float y) {

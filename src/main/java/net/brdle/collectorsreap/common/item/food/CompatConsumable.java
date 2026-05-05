@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class CompatConsumable extends ConsumableItem implements IConfigured {
 	private final Modid[] modid;
@@ -43,9 +42,9 @@ public class CompatConsumable extends ConsumableItem implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
 		if (this.enabledText(comps)) {
-			super.appendHoverText(stack, level, comps, isAdvanced);
+			super.appendHoverText(stack, context, comps, isAdvanced);
 		}
 	}
 }

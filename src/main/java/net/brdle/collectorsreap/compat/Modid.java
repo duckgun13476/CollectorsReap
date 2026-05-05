@@ -7,12 +7,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
 import vectorwing.farmersdelight.FarmersDelight;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -160,7 +162,7 @@ public enum Modid {
 
 	@Nullable
 	public Item item(@NotNull String name) {
-		return ForgeRegistries.ITEMS.getValue(this.rl(name));
+		return BuiltInRegistries.ITEM.getOptional(this.rl(name)).orElse(null);
 	}
 
 	public ItemStack itemStack(@NotNull String name) {
@@ -174,32 +176,32 @@ public enum Modid {
 	@NotNull
  	public Item item(String name, @NotNull Item backup) {
 		if (this.itemExists(name)) {
-			Item returnItem = ForgeRegistries.ITEMS.getValue(this.rl(name));
+			Item returnItem = BuiltInRegistries.ITEM.getOptional(this.rl(name)).orElse(null);
 			if (returnItem != null) return returnItem;
 		}
 		return backup;
 	}
 
 	public boolean itemExists(@NotNull String name) {
-		return this.loaded() && ForgeRegistries.ITEMS.containsKey(this.rl(name));
+		return this.loaded() && BuiltInRegistries.ITEM.containsKey(this.rl(name));
 	}
 
 	@Nullable
 	public Block block(@NotNull String name) {
-		return ForgeRegistries.BLOCKS.getValue(this.rl(name));
+		return BuiltInRegistries.BLOCK.getOptional(this.rl(name)).orElse(null);
 	}
 
 	@NotNull
 	public Block block(String name, @NotNull Block backup) {
 		if (this.blockExists(name)) {
-			Block returnBlock = ForgeRegistries.BLOCKS.getValue(this.rl(name));
+			Block returnBlock = BuiltInRegistries.BLOCK.getOptional(this.rl(name)).orElse(null);
 			if (returnBlock != null) return returnBlock;
 		}
 		return backup;
 	}
 
 	public boolean blockExists(@NotNull String name) {
-		return this.loaded() && ForgeRegistries.BLOCKS.containsKey(this.rl(name));
+		return this.loaded() && BuiltInRegistries.BLOCK.containsKey(this.rl(name));
 	}
 
 	public TagKey<Block> bt(String tag) {
@@ -212,11 +214,17 @@ public enum Modid {
 	}
 
 	@NotNull
+	public final Holder<MobEffect> effectHolder(@NotNull String name, @NotNull Holder<MobEffect> backup) {
+		MobEffect effect = this.effect(name, backup.value());
+		return effect == null || effect == backup.value() ? backup : BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
+	}
+
+	@NotNull
 	public final MobEffectInstance effectInstance(@NotNull final String name, int duration, int amplifier, @NotNull final MobEffect backup, int backupDur, int backupAmp) {
 		final MobEffect effect = this.effect(name, backup);
 		return (effect == null || effect == backup) ?
-			new MobEffectInstance(backup, backupDur, backupAmp) :
-			new MobEffectInstance(effect, duration, amplifier);
+			new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(backup), backupDur, backupAmp) :
+			new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect), duration, amplifier);
 	}
 
 	// Uses same duration and amplifier for backup

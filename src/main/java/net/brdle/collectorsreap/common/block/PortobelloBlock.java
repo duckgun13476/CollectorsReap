@@ -22,7 +22,7 @@ public class PortobelloBlock extends MushroomBlock {
 	private static final VoxelShape SHAPE = Block.box(4D, 0D, 4D, 12D, 7D, 12D);
 
 	public PortobelloBlock(Properties pProperties) {
-		super(pProperties, TreeFeatures.HUGE_BROWN_MUSHROOM);
+		super(TreeFeatures.HUGE_BROWN_MUSHROOM, pProperties);
 	}
 
 	// Grow into colony on Rich Soil
@@ -44,7 +44,7 @@ public class PortobelloBlock extends MushroomBlock {
 		BlockState blockstate = level.getBlockState(blockpos);
 		return (
 			(blockstate.is(CRBlockTags.PORTOBELLO_SPAWNABLE_ON)) ||
-				(blockstate.canSustainPlant(level, blockpos, Direction.UP, this))
+				(blockstate.canSustainPlant(level, blockpos, Direction.UP, pState).isTrue())
 		);
 	}
 
@@ -64,7 +64,7 @@ public class PortobelloBlock extends MushroomBlock {
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState, boolean pIsClient) {
+	public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState) {
 		return false;
 	}
 

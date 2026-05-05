@@ -2,8 +2,8 @@ package net.brdle.collectorsreap.common.entity;
 
 import net.brdle.collectorsreap.common.event.CRSoundEvents;
 import net.brdle.collectorsreap.common.item.CRItems;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -20,8 +20,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.ITeleporter;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
@@ -87,47 +86,17 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 		if (entity instanceof Player && !entity.isAlive()) {
 			this.discard();
 		} else {
-			// Projectile
-			if (!this.hasBeenShot) {
-				this.gameEvent(GameEvent.PROJECTILE_SHOOT, this.getOwner());
-				this.hasBeenShot = true;
-			}
-			if (!this.leftOwner) {
-				this.leftOwner = this.checkLeftOwner();
-			}
-
-			// Entity
-			this.baseTick();
-
-			// ThrowableProjectile
-			HitResult hitresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-			if (hitresult.getType() != HitResult.Type.MISS && !ForgeEventFactory.onProjectileImpact(this, hitresult)) {
-				this.onHit(hitresult);
-			}
-			this.checkInsideBlocks();
-			Vec3 vec3 = this.getDeltaMovement();
-			double d2 = this.getX() + vec3.x;
-			double d0 = this.getY() + vec3.y;
-			double d1 = this.getZ() + vec3.z;
-			this.updateRotation();
-			if (this.isInWater()) {
-				this.level().addParticle(ParticleTypes.BUBBLE, d2 - vec3.x * 0.25, d0 - vec3.y * 0.25, d1 - vec3.z * 0.25, vec3.x, vec3.y, vec3.z);
-			}
-			if (!this.isNoGravity()) {
-				Vec3 vec31 = this.getDeltaMovement();
-				this.setDeltaMovement(vec31.x, vec31.y - (double) this.getGravity(), vec31.z);
-			}
-			this.setPos(d2, d0, d1);
+			super.tick();
 		}
 	}
 
 	@Nullable
-	public Entity changeDimension(@NotNull ServerLevel server, @NotNull ITeleporter teleporter) {
+	public Entity changeDimension(@NotNull DimensionTransition transition) {
 		Entity entity = this.getOwner();
-		if (entity != null && entity.level().dimension() != server.dimension()) {
+		if (entity != null && entity.level().dimension() != transition.newLevel().dimension()) {
 			this.setOwner(null);
 		}
-		return super.changeDimension(server, teleporter);
+		return super.changeDimension(transition);
 	}
 
 	@Override

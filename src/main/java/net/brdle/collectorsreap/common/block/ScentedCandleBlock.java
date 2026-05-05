@@ -1,9 +1,11 @@
 package net.brdle.collectorsreap.common.block;
 
 import com.google.common.collect.ImmutableList;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -48,13 +50,28 @@ public class ScentedCandleBlock extends AbstractCandleBlock implements SimpleWat
 	}
 
 	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {
+	protected MapCodec<? extends AbstractCandleBlock> codec() {
+		return null;
+	}
+
+	private @NotNull InteractionResult useCandle(@NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {
 		if (pPlayer.getAbilities().mayBuild && pPlayer.getItemInHand(pHand).isEmpty() && pState.getValue(LIT)) {
 			extinguish(pPlayer, pState, pLevel, pPos);
 			return InteractionResult.sidedSuccess(pLevel.isClientSide);
 		} else {
 			return InteractionResult.PASS;
 		}
+	}
+
+	@Override
+	protected @NotNull ItemInteractionResult useItemOn(@NotNull net.minecraft.world.item.ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+		InteractionResult result = this.useCandle(state, level, pos, player, hand, hit);
+		return result == InteractionResult.PASS ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemInteractionResult.valueOf(result.name());
+	}
+
+	@Override
+	protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
+		return this.useCandle(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
 	}
 
 	@Override

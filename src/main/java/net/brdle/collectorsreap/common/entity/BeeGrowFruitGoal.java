@@ -19,11 +19,7 @@ public class BeeGrowFruitGoal extends Goal {
 	}
 
 	public boolean canBeeUse() {
-		if (this.getBee().getCropsGrownSincePollination() >= 14) {
-			return false;
-		} else {
-			return this.getBee().hasNectar();
-		}
+		return this.getBee().hasNectar();
 	}
 
 	public boolean canBeeContinueToUse() {
@@ -54,7 +50,6 @@ public class BeeGrowFruitGoal extends Goal {
 					if (age == FruitBushBlock.MAX_AGE - 1) {
 						fruit.performBonemeal(level, bee.getRandom(), blockpos, blockstate);
 						this.getBee().level().levelEvent(2005, blockpos, 0);
-						this.getBee().incrementNumCropsGrownSincePollination();
 					}
 				}
 			}

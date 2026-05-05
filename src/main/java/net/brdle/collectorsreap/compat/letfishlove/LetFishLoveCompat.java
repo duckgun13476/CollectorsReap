@@ -11,7 +11,7 @@ public class LetFishLoveCompat {
 	}
 
 	public static Item platinumBassRoeItem() {
-		return new CRRoeItem(CRBlocks.PLATINUM_BASS_ROE);
+		return new CRRoeItem(CRBlocks.PLATINUM_BASS_ROE::get);
 	}
 
 	public static Block tigerPrawnRoeBlock() {
@@ -19,6 +19,6 @@ public class LetFishLoveCompat {
 	}
 
 	public static Item tigerPrawnRoeItem() {
-		return new CRRoeItem(CRBlocks.TIGER_PRAWN_ROE);
+		return new CRRoeItem(CRBlocks.TIGER_PRAWN_ROE::get);
 	}
 }

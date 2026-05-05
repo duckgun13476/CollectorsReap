@@ -1,95 +1,96 @@
 package net.brdle.collectorsreap.compat;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public class CompatEffects {
-	public static MobEffect getCaffeinated() {
-		return Modid.FR.effect("caffeinated", MobEffects.CONFUSION);
+	public static Holder<MobEffect> getCaffeinated() {
+		return Modid.FR.effectHolder("caffeinated", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getSpitting() {
-		return Modid.AT.effect("spitting", MobEffects.CONFUSION);
+	public static Holder<MobEffect> getSpitting() {
+		return Modid.AT.effectHolder("spitting", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getPersistence() {
-		return Modid.AT.effect("persistence", MobEffects.CONFUSION);
+	public static Holder<MobEffect> getPersistence() {
+		return Modid.AT.effectHolder("persistence", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getRelief() {
-		return Modid.AT.effect("relief", MobEffects.CONFUSION);
+	public static Holder<MobEffect> getRelief() {
+		return Modid.AT.effectHolder("relief", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getStuffed() {
-		return Modid.SEAS.effect("stuffed", MobEffects.CONFUSION);
+	public static Holder<MobEffect> getStuffed() {
+		return Modid.SEAS.effectHolder("stuffed", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getThornResistance() {
-		return Modid.SEAS.effect("thorn_resistance", MobEffects.FIRE_RESISTANCE);
+	public static Holder<MobEffect> getThornResistance() {
+		return Modid.SEAS.effectHolder("thorn_resistance", MobEffects.FIRE_RESISTANCE);
 	}
 
-	public static MobEffect getRooted() {
-		return Modid.SEAS.effect("rooted", MobEffects.DAMAGE_RESISTANCE);
+	public static Holder<MobEffect> getRooted() {
+		return Modid.SEAS.effectHolder("rooted", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getVitality() {
-		return Modid.RF.effect("vitality", MobEffects.DIG_SPEED);
+	public static Holder<MobEffect> getVitality() {
+		return Modid.RF.effectHolder("vitality", MobEffects.DIG_SPEED);
 	}
 
-	public static MobEffect getTenacity() {
-		return Modid.RF.effect("tenacity", MobEffects.DAMAGE_RESISTANCE);
+	public static Holder<MobEffect> getTenacity() {
+		return Modid.RF.effectHolder("tenacity", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getMaturity() {
-		return Modid.RF.effect("maturity", getCaffeinated());
+	public static Holder<MobEffect> getMaturity() {
+		return Modid.RF.effectHolder("maturity", getCaffeinated());
 	}
 
-	public static MobEffect getTipsy() {
-		return Modid.BC.effect("tipsy", getCaffeinated());
+	public static Holder<MobEffect> getTipsy() {
+		return Modid.BC.effectHolder("tipsy", getCaffeinated());
 	}
 
-	public static MobEffect getIntoxication() {
-		return Modid.BC.effect("intoxication", getCaffeinated());
+	public static Holder<MobEffect> getIntoxication() {
+		return Modid.BC.effectHolder("intoxication", getCaffeinated());
 	}
 
-	public static MobEffect getRaging() {
-		return Modid.BC.effect("raging", getCaffeinated());
+	public static Holder<MobEffect> getRaging() {
+		return Modid.BC.effectHolder("raging", getCaffeinated());
 	}
 
-	public static MobEffect getSweetHeart() {
-		return Modid.BC.effect("sweet_heart", getCaffeinated());
+	public static Holder<MobEffect> getSweetHeart() {
+		return Modid.BC.effectHolder("sweet_heart", getCaffeinated());
 	}
 
-	public static MobEffect getTracer() {
-		return Modid.COS.effect("tracer", MobEffects.GLOWING);
+	public static Holder<MobEffect> getTracer() {
+		return Modid.COS.effectHolder("tracer", MobEffects.GLOWING);
 	}
 
-	public static MobEffect getExuberant() {
-		return Modid.COS.effect("exuberant", ModEffects.COMFORT.get());
+	public static Holder<MobEffect> getExuberant() {
+		return Modid.COS.effectHolder("exuberant", ModEffects.COMFORT);
 	}
 
-	public static MobEffect getCarotene() {
-		return Modid.COS.effect("carotene", MobEffects.NIGHT_VISION);
+	public static Holder<MobEffect> getCarotene() {
+		return Modid.COS.effectHolder("carotene", MobEffects.NIGHT_VISION);
 	}
 
-	public static MobEffect getSpite() {
-		return Modid.SOB.effect("spite", MobEffects.FIRE_RESISTANCE);
+	public static Holder<MobEffect> getSpite() {
+		return Modid.SOB.effectHolder("spite", MobEffects.FIRE_RESISTANCE);
 	}
 
-	public static MobEffect getToughness() {
-		return Modid.SOB.effect("toughness", MobEffects.DAMAGE_RESISTANCE);
+	public static Holder<MobEffect> getToughness() {
+		return Modid.SOB.effectHolder("toughness", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getReach() {
-		return Modid.SOB.effect("reach", MobEffects.DAMAGE_BOOST);
+	public static Holder<MobEffect> getReach() {
+		return Modid.SOB.effectHolder("reach", MobEffects.DAMAGE_BOOST);
 	}
 
-	public static MobEffect getPeace() {
-		return Modid.NIRV.effect("peace", MobEffects.GLOWING);
+	public static Holder<MobEffect> getPeace() {
+		return Modid.NIRV.effectHolder("peace", MobEffects.GLOWING);
 	}
 
-	public static MobEffect getFrostResistance() {
-		return Modid.WS.effect("frost_resistance", MobEffects.FIRE_RESISTANCE);
+	public static Holder<MobEffect> getFrostResistance() {
+		return Modid.WS.effectHolder("frost_resistance", MobEffects.FIRE_RESISTANCE);
 	}
 }

@@ -9,7 +9,7 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
-import net.minecraftforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.common.data.LanguageProvider;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
 
@@ -60,7 +60,7 @@ public class CRLanguageProvider extends LanguageProvider {
 		add("fluid_type." + CollectorsReap.MODID + ".strong_sweet_recovery_type", "Sweet Recovery");
 		add("fluid_type." + CollectorsReap.MODID + ".deific_blood_type", "Deific Blood");
 		add("fluid_type." + CollectorsReap.MODID + ".hermits_sour_type", "Hermit's Sour");
-		add("fluid_type." + CollectorsReap.MODID + ".rose_moon_type", "Rosé Moon");
+		add("fluid_type." + CollectorsReap.MODID + ".rose_moon_type", "Ros鑼?Moon");
 		add("fluid_type." + CollectorsReap.MODID + ".reanimators_garden_type", "Reanimator's Garden");
 		add("fluid_type." + CollectorsReap.MODID + ".heavens_cream_type", "Heaven's Cream");
 	}
@@ -362,7 +362,7 @@ public class CRLanguageProvider extends LanguageProvider {
 		addItem(CRItems.STRAWBERRY_JAM_BUN, "Strawberry Jam Bun");
 		addItem(CRItems.DEIFIC_BLOOD, "Deific Blood");
 		addItem(CRItems.HERMITS_SOUR, "Hermit's Sour");
-		addItem(CRItems.ROSE_MOON, "Rosé Moon");
+		addItem(CRItems.ROSE_MOON, "Ros鑼?Moon");
 		addItem(CRItems.REANIMATORS_GARDEN, "Reanimator's Garden");
 		addItem(CRItems.HEAVENS_CREAM, "Heaven's Cream");
 		addItem(CRItems.LIME_GUMMY, "Lime Gummy");

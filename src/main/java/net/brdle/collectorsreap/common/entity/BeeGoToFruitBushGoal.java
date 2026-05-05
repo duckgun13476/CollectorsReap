@@ -28,7 +28,6 @@ public class BeeGoToFruitBushGoal extends MoveToBlockGoal {
 		return (
 			!this.getBee().hasRestriction() &&
 				!this.getBee().isAngry() &&
-				this.getBee().getCropsGrownSincePollination() < 10 &&
 				this.getBee().hasNectar()
 		);
 	}

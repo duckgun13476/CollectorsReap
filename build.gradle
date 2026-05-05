@@ -1,70 +1,66 @@
-buildscript {
-    repositories {
-        maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://maven.parchmentmc.org' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.parchmentmc:librarian:1.+'
-        classpath 'org.spongepowered:mixingradle:0.7.+'
-    }
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.141'
 }
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.parchmentmc.librarian.forgegradle'
-apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
-apply plugin: 'org.spongepowered.mixin'
 
-version = "${mc_version}-${mod_version}"
-group = 'net.brdle.collectorsreap'
-archivesBaseName = 'collectorsreap'
+version = mod_version
+group = mod_group_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+base {
+    archivesName = mod_id
+}
 
-println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
-minecraft {
-    mappings channel: 'parchment', version: "${parchment_version}-${mc_version}"
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg') // Currently, this location cannot be changed from the default.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
     runs {
         client {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                collectorsreap {
-                    source sourceSets.main
-                }
-            }
+            client()
         }
+
         server {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                collectorsreap {
-                    source sourceSets.main
-                }
-            }
+            server()
+            programArgument '--nogui'
         }
+
         data {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            args '--mod', 'collectorsreap', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/'), '--existing-mod', 'farmersdelight', '--existing-mod', 'blueprint'
-            mods {
-                collectorsreap {
-                    source sourceSets.main
-                }
-            }
+            data()
+            programArguments.addAll '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources/').absolutePath,
+                    '--existing', file('src/main/resources/').absolutePath
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
         }
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets {
+    main {
+        java {
+            exclude 'net/brdle/collectorsreap/data/gen/**'
+            exclude 'net/brdle/collectorsreap/client/CRSpriteSourceProvider.java'
+            exclude 'net/brdle/collectorsreap/common/loot/CRBlockLoot.java'
+            exclude 'net/brdle/collectorsreap/common/loot/CREntityLoot.java'
+        }
+        resources { srcDir 'src/generated/resources' }
+    }
+}
 
 repositories {
+    mavenCentral()
     maven {
         name = "Curse Maven"
         url = "https://www.cursemaven.com"
@@ -73,57 +69,72 @@ repositories {
         }
     }
     maven { url "https://maven.blamejared.com/" }
-	maven { url "https://maven.teamabnormals.com/" }
+    maven { url "https://maven.teamabnormals.com/" }
     maven { url "https://maven.tterrag.com/" }
     maven { url "https://maven.ryanliptak.com/" }
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
-    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")
-    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
-    runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}")
-    runtimeOnly fg.deobf("squeek.appleskin:appleskin-forge:${appleskin_version}")
-    implementation fg.deobf("curse.maven:jade-324717:${jade_version}")
-    implementation fg.deobf("curse.maven:farmers-d-398521:${farmers_delight_version}")
-	implementation fg.deobf("curse.maven:farmers-respite-551453:${farmers_respite_version}")
-	implementation fg.deobf("curse.maven:brewin-and-chewin-637808:${brewin_and_chewin_version}")
-	implementation fg.deobf("curse.maven:let-fish-love-941186:${let_fish_love_version}")
-	implementation fg.deobf("com.teamabnormals:blueprint:${mc_version}-${blueprint_version}")
-	implementation fg.deobf("com.teamabnormals:boatload:${mc_version}-${boatload_version}")
-	compileOnly fg.deobf("curse.maven:neapolitan-382016:${neapolitan_version}")
-	compileOnly fg.deobf("curse.maven:nirvana-1278909:${nirvana_version}")
+    compileOnly fileTree(dir: 'E:/upgrade/serverneoforge/mods', include: [
+            'FarmersDelight-1.21.1-*.jar',
+            'blueprint-1.21.1-*.jar',
+            'BrewinAndChewin-neoforge-*.jar',
+            'jei-1.21.1-neoforge-*.jar',
+            'Jade-1.21.1-NeoForge-*.jar',
+            'appleskin-neoforge-mc1.21-*.jar',
+            'MyNethersDelight-1.21.1-*.jar'
+    ])
+    runtimeOnly fileTree(dir: 'E:/upgrade/serverneoforge/mods', include: [
+            'FarmersDelight-1.21.1-*.jar',
+            'blueprint-1.21.1-*.jar',
+            'BrewinAndChewin-neoforge-*.jar',
+            'jei-1.21.1-neoforge-*.jar',
+            'Jade-1.21.1-NeoForge-*.jar',
+            'appleskin-neoforge-mc1.21-*.jar',
+            'MyNethersDelight-1.21.1-*.jar'
+    ])
 }
 
-jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : "collectorsreap",
-                "Specification-Vendor"    : "brdle",
-                "Specification-Version"   : "1",
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : "${mod_version}",
-                "Implementation-Vendor"   : "brdle",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
-        ])
-    }
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
 }
 
-jar.finalizedBy('reobfJar')
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.named('processResources', ProcessResources).configure {
+    exclude 'META-INF/mods.toml'
+}
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            artifact jar
+        register('mavenJava', MavenPublication) {
+            from components.java
         }
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/mcmodsrepo"
+            url "file://${project.projectDir}/repo"
         }
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    options.encoding = 'UTF-8'
 }

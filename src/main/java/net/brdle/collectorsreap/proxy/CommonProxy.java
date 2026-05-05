@@ -13,26 +13,23 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.common.loot.CRLootItemConditions;
 import net.brdle.collectorsreap.common.loot.CRLootModifiers;
 import net.brdle.collectorsreap.compat.Modid;
-import net.brdle.collectorsreap.data.gen.Generators;
 import net.brdle.collectorsreap.data.pack.CRFoliagePlacerTypes;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
 public class CommonProxy {
-	private static @NotNull List<RegistryObject<? extends ItemLike>> hiddenItems = Collections.emptyList();
+	private static @NotNull List<DeferredHolder<?, ?>> hiddenItems = Collections.emptyList();
 
-	public void start() {
-		final var modBus = FMLJavaModLoadingContext.get().getModEventBus();
-		final var forgeBus = MinecraftForge.EVENT_BUS;
+	public void start(IEventBus modBus) {
+		final var forgeBus = NeoForge.EVENT_BUS;
 		forgeBus.register(new ForgeEvents());
 		modBus.register(new ModEvents());
-		modBus.register(new Generators());
 		CRFluids.create(modBus);
 		CREntities.create(modBus);
 		CRParticleTypes.create(modBus);
@@ -81,7 +78,7 @@ public class CommonProxy {
 		}
 	}
 
-	public static @NotNull List<RegistryObject<? extends ItemLike>> getHiddenItems() {
+	public static @NotNull List<DeferredHolder<?, ?>> getHiddenItems() {
 		return hiddenItems;
 	}
 }
