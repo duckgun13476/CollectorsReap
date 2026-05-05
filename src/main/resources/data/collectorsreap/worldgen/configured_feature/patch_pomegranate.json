@@ -51,7 +51,7 @@
           "to_place": {
             "type": "minecraft:simple_state_provider",
             "state": {
-              "Name": "collectorsreap:warped_roots"
+              "Name": "minecraft:warped_roots"
             }
           }
         }
