@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 BASE_SHA256 = "223792a20d44966680c5eddb635e0f0f9ba0dee16ac67b0df7a1731034627335"
@@ -37,7 +37,7 @@ def main() -> None:
         raise SystemExit("Output must be a new file distinct from the baseline")
     resources = {
         path.relative_to(RESOURCE_ROOT).as_posix(): path.read_bytes()
-        for path in RESOURCE_ROOT.rglob("*.json")
+        for path in sorted(RESOURCE_ROOT.rglob("*.json"))
     }
     expected_resources = {
         "data/neoforge/loot_modifiers/global_loot_modifiers.json",
@@ -66,7 +66,11 @@ def main() -> None:
                 raw = raw.replace(OLD_VERSION, NEW_VERSION)
             target.writestr(entry, raw)
         for name, raw in resources.items():
-            target.writestr(name, raw)
+            info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o644 << 16
+            target.writestr(info, raw)
     with ZipFile(base) as source, ZipFile(output) as target:
         for entry in source.infolist():
             name = entry.filename
