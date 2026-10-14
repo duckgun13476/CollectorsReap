@@ -1,5 +1,5 @@
 """Migrate five inactive Blueprint sniffer entries onto registered NeoForge GLMs."""
-import argparse, hashlib, json
+import argparse, copy, hashlib, json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -44,7 +44,7 @@ def main():
         with ZipFile(out,'w') as dst:
             for info in src.infolist():
                 if info.filename not in changes and info.filename != LEGACY:
-                    dst.writestr(info,src.read(info))
+                    dst.writestr(copy.copy(info),src.read(info))
             for name, raw in sorted(changes.items()):
                 info=ZipInfo(name,(1980,1,1,0,0,0)); info.compress_type=ZIP_DEFLATED
                 info.create_system=3; info.external_attr=0o644<<16
