@@ -1,0 +1,11 @@
+plugins { id 'java' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { mavenCentral() }
+dependencies { implementation 'org.ow2.asm:asm-tree:9.8' }
+tasks.register('patchPortobello', JavaExec) {
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'PatchPortobello'
+    args file('../../build/release/collectorsreap-1.21.1-1.5.12.jar').absolutePath,
+         layout.buildDirectory.file('patched/PortobelloBlock.class').get().asFile.absolutePath
+}
