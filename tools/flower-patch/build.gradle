@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.1.228' }
+repositories { mavenCentral() }
+def baseline = file('../../build/release/collectorsreap-1.21.1-1.5.11.jar')
+configurations { patchTools }
+dependencies {
+    compileOnly files(baseline)
+    patchTools 'org.ow2.asm:asm:9.8'
+    patchTools 'org.ow2.asm:asm-tree:9.8'
+}
+tasks.register('compilePatcher', JavaCompile) {
+    source = fileTree('patcher') { include '**/*.java' }
+    classpath = configurations.patchTools
+    destinationDirectory = layout.buildDirectory.dir('patcher')
+    options.release = 21
+}
+tasks.register('patchFlowerClass', JavaExec) {
+    dependsOn compileJava, compilePatcher
+    classpath = files(tasks.compilePatcher.destinationDirectory) + configurations.patchTools
+    mainClass = 'PatchFlowerClass'
+    args baseline.absolutePath,
+        layout.buildDirectory.file('classes/java/main/net/brdle/collectorsreap/common/block/TallFlowerCropBlock.class').get().asFile.absolutePath,
+        layout.buildDirectory.file('patched/TallFlowerCropBlock.class').get().asFile.absolutePath
+}
