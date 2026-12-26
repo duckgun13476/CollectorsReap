@@ -64,19 +64,15 @@ public class Clam extends WaterGroundCreature {
 
 	@Override
 	public void saveToBucketTag(ItemStack bucket) {
-		CompoundTag nbt = bucket.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
-		nbt.putInt("Variant", this.getVariant());
-		nbt.putFloat("Health", this.getHealth());
-		bucket.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(nbt));
+		super.saveToBucketTag(bucket);
+		CustomData.update(DataComponents.BUCKET_ENTITY_DATA, bucket, nbt -> nbt.putInt("Variant", getVariant()));
 	}
 
 	@Override
 	public void loadFromBucketTag(CompoundTag nbt) {
-		if (nbt.contains("Variant")) {
-			this.setVariant(nbt.getInt("Variant"));
-		}
-		if (nbt.contains("Health", 99)) {
-			this.setHealth(nbt.getFloat("Health"));
+		super.loadFromBucketTag(nbt);
+		if (nbt.contains("Variant", 99)) {
+			setVariant(Mth.clamp(nbt.getInt("Variant"), 0, VARIANTS - 1));
 		}
 	}
 

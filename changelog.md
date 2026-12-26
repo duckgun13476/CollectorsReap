@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.28 (NeoForge 1.21.1)
+
+- Clams and chieftain crabs now keep their names, health and mob flags when bucketed and released. Clams retain their variant.
+
 # 1.5.27 (NeoForge 1.21.1)
 
 - Surge now advances on the original hit without multiplying each Volatility splash or cycling through extra levels.

@@ -4,7 +4,6 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.data.CRBlockTags;
 import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -29,7 +28,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,16 +119,12 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 
 	@Override
 	public void saveToBucketTag(ItemStack bucket) {
-		CompoundTag nbt = bucket.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
-		nbt.putFloat("Health", this.getHealth());
-		bucket.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(nbt));
+		Bucketable.saveDefaultDataToBucketTag(this, bucket);
 	}
 
 	@Override
 	public void loadFromBucketTag(CompoundTag nbt) {
-		if (nbt.contains("Health", 99)) {
-			this.setHealth(nbt.getFloat("Health"));
-		}
+		Bucketable.loadDefaultDataFromBucketTag(this, nbt);
 	}
 
 	@Override
