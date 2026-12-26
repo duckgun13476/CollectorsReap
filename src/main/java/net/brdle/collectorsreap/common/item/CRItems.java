@@ -163,39 +163,45 @@ public class CRItems {
 
 	// Drinks
 	public static final DeferredHolder<Item, ? extends Item> LIMEADE = registerDrink("limeade",
-		drinkItem().food(Nutrition.LIMEADE), true, false);
+		drinkItem().food(Nutrition.LIMEADE), true, false, Util.EMPTY);
 	public static final DeferredHolder<Item, ? extends Item> STRONG_LIMEADE = registerDrink("strong_limeade",
-		drinkItem().food(Nutrition.STRONG_LIMEADE), true, false);
+		drinkItem().food(Nutrition.STRONG_LIMEADE), true, false, Modid.BC);
 	public static final DeferredHolder<Item, ? extends Item> BERRY_LIMEADE = registerDrink("berry_limeade",
-		drinkItem().food(Nutrition.BERRY_LIMEADE), true, false);
+		drinkItem().food(Nutrition.BERRY_LIMEADE), true, false, Util.EMPTY);
 	public static final DeferredHolder<Item, ? extends Item> PINK_LIMEADE = registerDrink("pink_limeade",
-		drinkItem().food(Nutrition.PINK_LIMEADE), true, false);
-	public static final DeferredHolder<Item, ? extends Item> MINT_LIMEADE = registerDrink("mint_limeade",
-		drinkItem().food(Nutrition.MINT_LIMEADE), true, false, Modid.N);
+		drinkItem().food(Nutrition.PINK_LIMEADE), true, false, Util.EMPTY);
+	public static final DeferredHolder<Item, ? extends Item> MINT_LIMEADE = registerItem("mint_limeade", () ->
+		new CompatDrinkable(drinkItem().food(Nutrition.MINT_LIMEADE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE),
+			true, false, Modid.BC, Modid.TSUKI) {
+			@Override
+			public boolean isLoaded() {
+				return super.isLoaded() || (Modid.N.loaded() && Util.tagPopulated(Modid.N.it("mint_leaves")));
+			}
+		});
 	public static final DeferredHolder<Item, ? extends Item> DRAGONS_PASSION = registerDrink("dragons_passion",
 		drinkItem().food(Nutrition.DRAGONS_PASSION), true, false, Modid.AT);
 
-	// Farmer's Respite Drinks
+	// Keg drinks require both the keg and the ingredient provider.
 	public static final DeferredHolder<Item, ? extends Item> LIME_GREEN_TEA = registerDrink("lime_green_tea",
-		drinkItem().food(Nutrition.LIME_GREEN_TEA), true, false, Modid.FR);
+		drinkItem().food(Nutrition.LIME_GREEN_TEA), true, false, Modid.BC, Modid.TSUKI);
 	public static final DeferredHolder<Item, ? extends Item> POMEGRANATE_BLACK_TEA = registerDrink("pomegranate_black_tea",
-		drinkItem().food(Nutrition.POMEGRANATE_BLACK_TEA), true, false, Modid.FR);
+		drinkItem().food(Nutrition.POMEGRANATE_BLACK_TEA), true, false, Modid.BC, Modid.TSUKI);
 	public static final DeferredHolder<Item, ? extends Item> VERNAL_PURGE = registerItem("vernal_purge", () ->
-		new VernalPurgeItem(drinkItem().food(Nutrition.VERNAL_PURGE), true, true, Modid.FR));
+		new VernalPurgeItem(drinkItem().food(Nutrition.VERNAL_PURGE), true, true, Modid.BC, Modid.TSUKI));
 	public static final DeferredHolder<Item, ? extends Item> STRONG_VERNAL_PURGE = registerItem("strong_vernal_purge", () ->
-		new VernalPurgeItem(drinkItem().food(Nutrition.STRONG_VERNAL_PURGE), true, true, Modid.FR));
+		new VernalPurgeItem(drinkItem().food(Nutrition.STRONG_VERNAL_PURGE), true, true, Modid.BC, Modid.TSUKI));
 	public static final DeferredHolder<Item, ? extends Item> LIMBO_BREW = registerItem("limbo_brew", () ->
-		new LimboBrewItem(drinkItem().food(Nutrition.LIMBO_BREW), true, true, 600, Modid.FR));
+		new LimboBrewItem(drinkItem().food(Nutrition.LIMBO_BREW), true, true, 600, Modid.BC, Modid.MYSTIAS_IZAKAYA));
 	public static final DeferredHolder<Item, ? extends Item> LONG_LIMBO_BREW = registerItem("long_limbo_brew", () ->
-		new LimboBrewItem(drinkItem(), false, true, 300, Modid.FR));
+		new LimboBrewItem(drinkItem(), false, true, 300, Modid.BC, Modid.MYSTIAS_IZAKAYA));
 	public static final DeferredHolder<Item, ? extends Item> STRONG_LIMBO_BREW = registerItem("strong_limbo_brew", () ->
-		new LimboBrewItem(drinkItem().food(Nutrition.STRONG_LIMBO_BREW), true, true, 1200, Modid.FR));
+		new LimboBrewItem(drinkItem().food(Nutrition.STRONG_LIMBO_BREW), true, true, 1200, Modid.BC, Modid.MYSTIAS_IZAKAYA));
 	public static final DeferredHolder<Item, ? extends Item> SWEET_RECOVERY = registerDrink("sweet_recovery",
-		drinkItem().food(Nutrition.SWEET_RECOVERY), true, false, Modid.FR);
+		drinkItem().food(Nutrition.SWEET_RECOVERY), true, false, Modid.BC, Modid.TSUKI);
 	public static final DeferredHolder<Item, ? extends Item> LONG_SWEET_RECOVERY = registerDrink("long_sweet_recovery",
-		drinkItem().food(Nutrition.LONG_SWEET_RECOVERY), true, false, Modid.FR);
+		drinkItem().food(Nutrition.LONG_SWEET_RECOVERY), true, false, Modid.BC, Modid.TSUKI);
 	public static final DeferredHolder<Item, ? extends Item> STRONG_SWEET_RECOVERY = registerDrink("strong_sweet_recovery",
-		drinkItem().food(Nutrition.STRONG_SWEET_RECOVERY), true, false, Modid.FR);
+		drinkItem().food(Nutrition.STRONG_SWEET_RECOVERY), true, false, Modid.BC, Modid.TSUKI);
 
 	// Brewin and Chewin Drinks
 	public static final DeferredHolder<Item, ? extends Item> DEIFIC_BLOOD = registerItem("deific_blood", () ->
@@ -338,7 +344,7 @@ public class CRItems {
 		(new Item.Properties()).food(Nutrition.LUCUMA_CANNOLI), true, false);
 	public static final DeferredHolder<Item, ? extends Item> COFFEE_CANNOLI = registerItem("coffee_cannoli", () ->
 		new CompatConsumable((new Item.Properties()).food(Nutrition.COFFEE_CANNOLI),
-			true, false, Modid.FR));
+			true, false, Modid.MYSTIAS_IZAKAYA));
 	public static final DeferredHolder<Item, ? extends Item> CHOCOLATE_CANNOLI = registerItem("chocolate_cannoli", () ->
 		new CompatConsumable((new Item.Properties()).food(Nutrition.CHOCOLATE_CANNOLI),
 			true, false, Modid.N));
@@ -453,10 +459,10 @@ public class CRItems {
 	public static final DeferredHolder<Item, ? extends Item> CARROT_GUMMY = registerGummy("carrot", Nutrition.CARROT_GUMMY);
 
 	// Farmer's Respite/Respiteful Gummies
-	public static final DeferredHolder<Item, ? extends Item> GREEN_TEA_GUMMY = registerGummy("green_tea", Nutrition.GREEN_TEA_GUMMY, Modid.FR);
-	public static final DeferredHolder<Item, ? extends Item> YELLOW_TEA_GUMMY = registerGummy("yellow_tea", Nutrition.YELLOW_TEA_GUMMY, Modid.FR);
-	public static final DeferredHolder<Item, ? extends Item> BLACK_TEA_GUMMY = registerGummy("black_tea", Nutrition.BLACK_TEA_GUMMY, Modid.FR);
-	public static final DeferredHolder<Item, ? extends Item> COFFEE_GUMMY = registerGummy("coffee", Nutrition.COFFEE_GUMMY, Modid.FR);
+	public static final DeferredHolder<Item, ? extends Item> GREEN_TEA_GUMMY = registerGummy("green_tea", Nutrition.GREEN_TEA_GUMMY, Modid.TSUKI);
+	public static final DeferredHolder<Item, ? extends Item> YELLOW_TEA_GUMMY = registerGummy("yellow_tea", Nutrition.YELLOW_TEA_GUMMY, Modid.TSUKI);
+	public static final DeferredHolder<Item, ? extends Item> BLACK_TEA_GUMMY = registerGummy("black_tea", Nutrition.BLACK_TEA_GUMMY, Modid.TSUKI);
+	public static final DeferredHolder<Item, ? extends Item> COFFEE_GUMMY = registerGummy("coffee", Nutrition.COFFEE_GUMMY, Modid.MYSTIAS_IZAKAYA);
 
 	// My Nether's Delight Gummies
 	public static final DeferredHolder<Item, ? extends Item> BULLET_PEPPER_GUMMY = registerGummy("bullet_pepper", Nutrition.BULLET_PEPPER_GUMMY, Modid.MND);

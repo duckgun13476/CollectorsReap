@@ -40,21 +40,6 @@ public class CommonProxy {
 		CRFoliagePlacerTypes.create(modBus);
 
 		hiddenItems = new ArrayList<>();
-		if (!Modid.FR.loaded()) {
-			hiddenItems.addAll(List.of(
-				CRItems.STRONG_LIMEADE,
-				CRItems.LIME_GREEN_TEA,
-				CRItems.POMEGRANATE_BLACK_TEA,
-				CRItems.VERNAL_PURGE,
-				CRItems.STRONG_VERNAL_PURGE,
-				CRItems.LIMBO_BREW,
-				CRItems.LONG_LIMBO_BREW,
-				CRItems.STRONG_LIMBO_BREW,
-				CRItems.SWEET_RECOVERY,
-				CRItems.LONG_SWEET_RECOVERY,
-				CRItems.STRONG_SWEET_RECOVERY
-			));
-		}
 		if (!Modid.BC.loaded()) {
 			hiddenItems.addAll(List.of(
 				CRItems.DEIFIC_BLOOD,

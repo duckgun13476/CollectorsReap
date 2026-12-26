@@ -2,6 +2,7 @@ package net.brdle.collectorsreap.common.item.drink;
 
 import net.brdle.collectorsreap.common.item.IConfigured;
 import net.brdle.collectorsreap.compat.Modid;
+import net.brdle.collectorsreap.compat.Mods;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -21,6 +22,12 @@ public class CompatDrinkable extends DrinkableItem implements IConfigured {
 		this.modid = modid;
 	}
 
+	@Override
+	public Mods.Strategy getStrategy() {
+		return Mods.Strategy.AND;
+	}
+
+	@Override
 	public Modid[] getModid() {
 		return this.modid;
 	}

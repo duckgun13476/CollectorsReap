@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.17 (NeoForge 1.21.1)
+
+- Match drink and food visibility to Tsuki and Mystia’s Izakaya. Require Create for the optional gummy mixing recipes.
+
 # 1.5.16 (NeoForge 1.21.1)
 
 - Skip fermentation and keg pouring recipes when Brewin’ and Chewin’ is absent.

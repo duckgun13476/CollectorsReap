@@ -16,7 +16,9 @@ import net.brdle.collectorsreap.common.item.StrawBrushItem;
 import net.brdle.collectorsreap.proxy.CommonProxy;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,25 +37,32 @@ public class JEIPlugin implements IModPlugin {
 		final IIngredientManager manager = registration.getIngredientManager();
 		final List<FluidStack> hiddenFluids = new ArrayList<>();
 
-		if (!Modid.FR.loaded()) {
-			hiddenFluids.addAll(List.of(
-				new FluidStack(CRFluids.LIME_JUICE.get(), 1000),
-				new FluidStack(CRFluids.STRONG_LIME_JUICE.get(), 1000),
-				new FluidStack(CRFluids.BERRY_LIMEADE.get(), 1000),
-				new FluidStack(CRFluids.PINK_LIMEADE.get(), 1000),
-				new FluidStack(CRFluids.MINT_LIMEADE.get(), 1000),
-				new FluidStack(CRFluids.LIME_GREEN_TEA.get(), 1000),
-				new FluidStack(CRFluids.POMEGRANATE_BLACK_TEA.get(), 1000),
-				new FluidStack(CRFluids.VERNAL_PURGE.get(), 1000),
-				new FluidStack(CRFluids.STRONG_VERNAL_PURGE.get(), 1000),
-				new FluidStack(CRFluids.LIMBO_BREW.get(), 1000),
-				new FluidStack(CRFluids.LONG_LIMBO_BREW.get(), 1000),
-				new FluidStack(CRFluids.STRONG_LIMBO_BREW.get(), 1000),
-				new FluidStack(CRFluids.SWEET_RECOVERY.get(), 1000),
-				new FluidStack(CRFluids.LONG_SWEET_RECOVERY.get(), 1000),
-				new FluidStack(CRFluids.STRONG_SWEET_RECOVERY.get(), 1000)
-			));
+		final List<ItemStack> hiddenItems = new ArrayList<>();
+		for (var holder : CommonProxy.getHiddenItems()) {
+			hiddenItems.add(new ItemStack((net.minecraft.world.level.ItemLike) holder.get()));
 		}
+		for (var food : List.of(CRItems.COFFEE_CANNOLI, CRItems.COFFEE_GUMMY,
+				CRItems.GREEN_TEA_GUMMY, CRItems.YELLOW_TEA_GUMMY, CRItems.BLACK_TEA_GUMMY)) {
+			if (!Util.enabled(food.get())) {
+				hiddenItems.add(new ItemStack(food.get()));
+			}
+		}
+
+		filterDrink(CRItems.LIMEADE.get(), CRFluids.LIME_JUICE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.STRONG_LIMEADE.get(), CRFluids.STRONG_LIME_JUICE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.BERRY_LIMEADE.get(), CRFluids.BERRY_LIMEADE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.PINK_LIMEADE.get(), CRFluids.PINK_LIMEADE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.MINT_LIMEADE.get(), CRFluids.MINT_LIMEADE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.LIME_GREEN_TEA.get(), CRFluids.LIME_GREEN_TEA.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.POMEGRANATE_BLACK_TEA.get(), CRFluids.POMEGRANATE_BLACK_TEA.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.VERNAL_PURGE.get(), CRFluids.VERNAL_PURGE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.STRONG_VERNAL_PURGE.get(), CRFluids.STRONG_VERNAL_PURGE.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.LIMBO_BREW.get(), CRFluids.LIMBO_BREW.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.LONG_LIMBO_BREW.get(), CRFluids.LONG_LIMBO_BREW.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.STRONG_LIMBO_BREW.get(), CRFluids.STRONG_LIMBO_BREW.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.SWEET_RECOVERY.get(), CRFluids.SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.LONG_SWEET_RECOVERY.get(), CRFluids.LONG_SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.STRONG_SWEET_RECOVERY.get(), CRFluids.STRONG_SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
 		if (!Modid.BC.loaded()) {
 			hiddenFluids.addAll(List.of(
 				new FluidStack(CRFluids.CREAM_CHEESE.get(), 1000),
@@ -65,12 +74,8 @@ public class JEIPlugin implements IModPlugin {
 			));
 		}
 
-		if (!CommonProxy.getHiddenItems().isEmpty()) {
-			manager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
-				CommonProxy.getHiddenItems().stream()
-					.map(holder -> new ItemStack((net.minecraft.world.level.ItemLike) holder.get()))
-					.toList()
-			);
+		if (!hiddenItems.isEmpty()) {
+			manager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hiddenItems);
 		}
 		if (!hiddenFluids.isEmpty()) {
 			manager.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, hiddenFluids);
@@ -141,6 +146,17 @@ public class JEIPlugin implements IModPlugin {
 				);
 			}
 			registration.addItemStackInfo(Util.getStack(CRItems.PORTOBELLO_COLONY), Component.translatable("mynethersdelight.jei.info.mushroom_colony"));
+		}
+	}
+
+	private static void filterDrink(Item drink, Fluid fluid, List<ItemStack> hiddenItems, List<FluidStack> hiddenFluids) {
+		boolean enabled = Util.enabled(drink);
+		if (!enabled) {
+			hiddenItems.add(new ItemStack(drink));
+		}
+		// A crafted bottle can exist without a keg. Mint also has a Neapolitan crafting recipe.
+		if (!enabled || !Modid.BC.loaded() || (drink == CRItems.MINT_LIMEADE.get() && !Modid.TSUKI.loaded())) {
+			hiddenFluids.add(new FluidStack(fluid, 1000));
 		}
 	}
 

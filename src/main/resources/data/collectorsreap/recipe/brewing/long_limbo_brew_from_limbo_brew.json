@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mystias_izakaya"
     }
   ],
   "type": "brewinandchewin:fermenting",
