@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.29 (NeoForge 1.21.1)
+
+- Restore pink dragon fruit models from seedlings to ripe fruit, including plants growing on ropes.
+
 # 1.5.28 (NeoForge 1.21.1)
 
 - Clams and chieftain crabs now keep their names, health and mob flags when bucketed and released. Clams retain their variant.
