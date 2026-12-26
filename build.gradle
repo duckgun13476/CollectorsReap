@@ -92,7 +92,15 @@ def modArtifacts = [
      '17ee246df1af81ccb8f340c99975b2c40e8009a25a9859f9240d325b241e3063']
 ]
 def localMods = providers.gradleProperty('modDepsDir').orNull
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    classpath += sourceSets.main.compileClasspath
+}
+
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+
     modArtifacts.each { coordinate, filename, sha256 ->
         if (localMods == null) {
             implementation(coordinate + '@jar') { transitive = false }

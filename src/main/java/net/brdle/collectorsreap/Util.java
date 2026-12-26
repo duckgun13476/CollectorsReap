@@ -410,6 +410,6 @@ public class Util {
 	}
 
 	public static float roundToHalf(float x) {
-		return (float) Math.round(x * 0.5F) / 0.5F;
+		return Math.round(x * 2.0F) / 2.0F;
 	}
 }

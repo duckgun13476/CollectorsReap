@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.18 (NeoForge 1.21.1)
+
+- Round Surge damage to the nearest half point.
+
 # 1.5.17 (NeoForge 1.21.1)
 
 - Match drink and food visibility to Tsuki and Mystia’s Izakaya. Require Create for the optional gummy mixing recipes.
