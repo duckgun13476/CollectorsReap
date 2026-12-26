@@ -22,8 +22,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Check weighted loot resources
-        run: python tools/test_loot.py
+      - name: Check data compatibility
+        run: python -m unittest discover -s tools -p "test_*.py"
       - name: Build
         shell: bash
         run: bash ./gradlew --no-daemon clean build

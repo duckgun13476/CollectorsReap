@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.16 (NeoForge 1.21.1)
+
+- Skip fermentation and keg pouring recipes when Brewin’ and Chewin’ is absent.
+
 # 1.5.15 (NeoForge 1.21.1)
 
 - Restored weighted chest loot and biome-specific fishing drops with Blueprint 8.
