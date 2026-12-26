@@ -24,7 +24,7 @@ public class AdzukiGummyItem extends GummyItem {
 		super.affectConsumer(stack, level, consumer);
 		if (this.enabled()) {
 			final Holder<MobEffect> vanilla = NeapolitanCompat.getVanillaScent();
-			level.getNearbyEntities(LivingEntity.class, TargetingConditions.DEFAULT.selector(near ->
+			level.getNearbyEntities(LivingEntity.class, TargetingConditions.forCombat().selector(near ->
 					near != consumer &&
 					(near.getEffect(vanilla) == null || !near.hasEffect(NeapolitanCompat.getVanillaScent()))
 				), consumer, consumer.getBoundingBox().inflate(6D, 2D, 6D))

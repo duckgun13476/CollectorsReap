@@ -244,7 +244,7 @@ public class ForgeEvents {
 			server.sendParticles(CRParticleTypes.SHOCKWAVE.get(), victim.getX(), victim.getY(), victim.getZ(), 1, 0D, 0D, 0D, 0D);
 			int level = Objects.requireNonNull(attacker.getEffect(CREffects.VOLATILITY)).getAmplifier();
 			List<Mob> mobs = server.getNearbyEntities(Mob.class,
-					TargetingConditions.DEFAULT.selector(mob -> (
+					TargetingConditions.forCombat().selector(mob -> (
 						mob != attacker &&
 						mob != victim &&
 						!mob.getType().is(CREntityTags.VOLATILITY_IMMUNE) &&

@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.25 (NeoForge 1.21.1)
+
+- Prevent Volatility and adzuki gummies from changing which targets phantoms and pets can attack.
+
 # 1.5.24 (NeoForge 1.21.1)
 
 - Restore crafting and cooking recipes that referenced empty ingredient tags, including lime cookies and chieftain crab. Lime pie still requires bottled milk.
