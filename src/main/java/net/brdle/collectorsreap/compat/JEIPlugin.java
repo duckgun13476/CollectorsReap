@@ -42,7 +42,9 @@ public class JEIPlugin implements IModPlugin {
 			hiddenItems.add(new ItemStack((net.minecraft.world.level.ItemLike) holder.get()));
 		}
 		for (var food : List.of(CRItems.COFFEE_CANNOLI, CRItems.COFFEE_GUMMY,
-				CRItems.GREEN_TEA_GUMMY, CRItems.YELLOW_TEA_GUMMY, CRItems.BLACK_TEA_GUMMY)) {
+				CRItems.GREEN_TEA_GUMMY, CRItems.YELLOW_TEA_GUMMY, CRItems.BLACK_TEA_GUMMY,
+				CRItems.PORTOBELLO_RICE_SOUP_CUP, CRItems.DRAGON_STEW_CUP, CRItems.LUCUMA_GAZPACHO_CUP,
+				CRItems.CLAM_MEATBALL_STEW_CUP, CRItems.PRAWN_STEW_CUP, CRItems.PLATINUM_BASS_STEW_CUP)) {
 			if (!Util.enabled(food.get())) {
 				hiddenItems.add(new ItemStack(food.get()));
 			}

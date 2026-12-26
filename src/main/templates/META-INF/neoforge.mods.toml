@@ -50,3 +50,11 @@ type="optional"
 versionRange="*"
 ordering="AFTER"
 side="BOTH"
+
+# CupItem resolves the registered copper cup when its item supplier runs.
+[[dependencies.${mod_id}]]
+modId="minersdelight"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

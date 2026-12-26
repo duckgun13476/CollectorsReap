@@ -90,7 +90,7 @@ public enum Modid {
 	LMFL("letmorefishlove"),
 	MB("mythicbotany"),
 	MEKT("mekanismtools"),
-	MD("miners_delight"),
+	MD("minersdelight"),
 	MND("mynethersdelight"),
 	MYSTIAS_IZAKAYA("mystias_izakaya"),
 	MOD("moredelight"),

@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.20 (NeoForge 1.21.1)
+
+- Restore six copper cup soup conversions for Miner's Delight 1.4.5 and return the empty copper cup after eating.
+
 # 1.5.19 (NeoForge 1.21.1)
 
 - Preserve effect flags, hidden effects and infinite durations when drinking Limbo Brew.

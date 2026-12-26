@@ -8,11 +8,25 @@ import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.block.CRCauldronInteractions;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.compat.Modid;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.block.ComposterBlock;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public class ModEvents {
+	@SubscribeEvent
+	public void addCupConversions(AddPackFindersEvent event) {
+		// NeoForge looks up the data map type before it reads conditions on the file.
+		if (Modid.MD.loaded()) {
+			event.addPackFinders(Util.cr("datapacks/minersdelight"), PackType.SERVER_DATA,
+				Component.literal("Collector's Reap copper cups"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+		}
+	}
+
 	@SubscribeEvent
 	public void registerConditions(RegisterEvent event) {
 		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, Util.cr("enabled"), () -> EnabledCondition.CODEC);
