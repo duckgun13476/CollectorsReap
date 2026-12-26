@@ -18,7 +18,6 @@ import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -176,17 +175,17 @@ public class ForgeEvents {
 	public void onCorrodeWeapon(LivingDamageEvent.Pre e) {
 		final LivingEntity victim = e.getEntity();
 		if (
+			!(e.getSource() instanceof ShockwaveDamageSource) &&
 			e.getSource().getDirectEntity() instanceof LivingEntity attacker &&
 			victim.hasEffect(CREffects.CORROSION)
 		) {
 			final int amplifier = victim.getEffect(CREffects.CORROSION).getAmplifier();
-			final InteractionHand hand = attacker.getUsedItemHand();
-			final ItemStack stack = attacker.getItemInHand(hand);
+			final ItemStack stack = attacker.getMainHandItem();
 			if (
 				victim.level() instanceof ServerLevel server &&
 				stack.isDamageableItem()
 			) {
-				stack.hurtAndBreak(amplifier, victim, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+				stack.hurtAndBreak(amplifier + 1, attacker, EquipmentSlot.MAINHAND);
 				CorrosionEffect.emitParticles(victim, amplifier);
 				server.playSound(null, victim.getX(), victim.getY(), victim.getZ(), CRSoundEvents.CORROSION_CORRODE.get(), SoundSource.NEUTRAL, 0.8F, 1.1F);
 			}
@@ -208,7 +207,8 @@ public class ForgeEvents {
 			if (victim.level() instanceof ServerLevel server) {
 				e.setCanceled(true);
 				if (projectile instanceof ThrownTrident trident) {
-					trident.getWeaponItem().hurtAndBreak(5 * amplifier, server, victim, item -> {});
+					LivingEntity owner = trident.getOwner() instanceof LivingEntity living ? living : null;
+					trident.getWeaponItem().hurtAndBreak(5 * (amplifier + 1), server, owner, item -> trident.discard());
 				} else {
 					projectile.discard();
 					projectile.gameEvent(GameEvent.ENTITY_DIE);

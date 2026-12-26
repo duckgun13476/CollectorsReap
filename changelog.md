@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.30 (NeoForge 1.21.1)
+
+- Corrosion works from level I and respects the attacker’s creative mode. Thrown tridents take five durability damage per level.
+
 # 1.5.29 (NeoForge 1.21.1)
 
 - Restore pink dragon fruit models from seedlings to ripe fruit, including plants growing on ropes.
