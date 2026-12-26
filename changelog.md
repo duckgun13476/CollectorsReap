@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.32 (NeoForge 1.21.1)
+
+- Hide disabled items and unavailable Woodworks blocks in the creative tab and JEI, using the item represented by each block.
+
 # 1.5.31 (NeoForge 1.21.1)
 
 - Shimmering Apples and Vernal Purge now send one removal event per effect. A veto keeps the original effect without granting a replacement.

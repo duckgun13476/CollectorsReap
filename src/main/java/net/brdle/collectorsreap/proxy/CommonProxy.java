@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap.proxy;
 
+import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.CRParticleTypes;
 import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.event.CRCreativeTab;
@@ -14,6 +15,8 @@ import net.brdle.collectorsreap.common.loot.CRLootItemConditions;
 import net.brdle.collectorsreap.common.loot.CRLootModifiers;
 import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.pack.CRFoliagePlacerTypes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -60,6 +63,15 @@ public class CommonProxy {
 				CRBlocks.TRAPPED_LUCUMA_CHEST
 			));
 		}
+	}
+
+	public static boolean isItemVisible(Item item) {
+		for (var hidden : hiddenItems) {
+			if (hidden.get() instanceof ItemLike entry && entry.asItem() == item) {
+				return false;
+			}
+		}
+		return Util.enabled(item);
 	}
 
 	public static @NotNull List<DeferredHolder<?, ?>> getHiddenItems() {

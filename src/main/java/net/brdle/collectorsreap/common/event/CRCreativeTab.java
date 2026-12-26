@@ -3,7 +3,6 @@ package net.brdle.collectorsreap.common.event;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.item.CRItems;
-import net.brdle.collectorsreap.common.item.IConfigured;
 import net.brdle.collectorsreap.common.item.StrawBrushItem;
 import net.brdle.collectorsreap.proxy.CommonProxy;
 import net.minecraft.core.registries.Registries;
@@ -24,9 +23,8 @@ public class CRCreativeTab {
 			.displayItems((params, output) ->
 				CRItems.HELPER.getDeferredRegister().getEntries().stream()
 					.filter(DeferredHolder::isBound)
-					.filter(object -> !CommonProxy.getHiddenItems().contains(object))
 					.map(DeferredHolder::get)
-					.filter(item -> !(item instanceof IConfigured configured) || configured.enabled())
+					.filter(CommonProxy::isItemVisible)
 					.forEach(item -> handleItem(item, output))
 			).build());
 

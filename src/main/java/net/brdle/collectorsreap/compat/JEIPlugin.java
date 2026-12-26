@@ -38,33 +38,27 @@ public class JEIPlugin implements IModPlugin {
 		final List<FluidStack> hiddenFluids = new ArrayList<>();
 
 		final List<ItemStack> hiddenItems = new ArrayList<>();
-		for (var holder : CommonProxy.getHiddenItems()) {
-			hiddenItems.add(new ItemStack((net.minecraft.world.level.ItemLike) holder.get()));
-		}
-		for (var food : List.of(CRItems.COFFEE_CANNOLI, CRItems.COFFEE_GUMMY,
-				CRItems.GREEN_TEA_GUMMY, CRItems.YELLOW_TEA_GUMMY, CRItems.BLACK_TEA_GUMMY,
-				CRItems.PORTOBELLO_RICE_SOUP_CUP, CRItems.DRAGON_STEW_CUP, CRItems.LUCUMA_GAZPACHO_CUP,
-				CRItems.CLAM_MEATBALL_STEW_CUP, CRItems.PRAWN_STEW_CUP, CRItems.PLATINUM_BASS_STEW_CUP)) {
-			if (!Util.enabled(food.get())) {
-				hiddenItems.add(new ItemStack(food.get()));
+		for (var holder : CRItems.HELPER.getDeferredRegister().getEntries()) {
+			if (holder.isBound() && !CommonProxy.isItemVisible(holder.get())) {
+				hiddenItems.add(new ItemStack(holder.get()));
 			}
 		}
 
-		filterDrink(CRItems.LIMEADE.get(), CRFluids.LIME_JUICE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.STRONG_LIMEADE.get(), CRFluids.STRONG_LIME_JUICE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.BERRY_LIMEADE.get(), CRFluids.BERRY_LIMEADE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.PINK_LIMEADE.get(), CRFluids.PINK_LIMEADE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.MINT_LIMEADE.get(), CRFluids.MINT_LIMEADE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.LIME_GREEN_TEA.get(), CRFluids.LIME_GREEN_TEA.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.POMEGRANATE_BLACK_TEA.get(), CRFluids.POMEGRANATE_BLACK_TEA.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.VERNAL_PURGE.get(), CRFluids.VERNAL_PURGE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.STRONG_VERNAL_PURGE.get(), CRFluids.STRONG_VERNAL_PURGE.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.LIMBO_BREW.get(), CRFluids.LIMBO_BREW.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.LONG_LIMBO_BREW.get(), CRFluids.LONG_LIMBO_BREW.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.STRONG_LIMBO_BREW.get(), CRFluids.STRONG_LIMBO_BREW.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.SWEET_RECOVERY.get(), CRFluids.SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.LONG_SWEET_RECOVERY.get(), CRFluids.LONG_SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
-		filterDrink(CRItems.STRONG_SWEET_RECOVERY.get(), CRFluids.STRONG_SWEET_RECOVERY.get(), hiddenItems, hiddenFluids);
+		filterDrink(CRItems.LIMEADE.get(), CRFluids.LIME_JUICE.get(), hiddenFluids);
+		filterDrink(CRItems.STRONG_LIMEADE.get(), CRFluids.STRONG_LIME_JUICE.get(), hiddenFluids);
+		filterDrink(CRItems.BERRY_LIMEADE.get(), CRFluids.BERRY_LIMEADE.get(), hiddenFluids);
+		filterDrink(CRItems.PINK_LIMEADE.get(), CRFluids.PINK_LIMEADE.get(), hiddenFluids);
+		filterDrink(CRItems.MINT_LIMEADE.get(), CRFluids.MINT_LIMEADE.get(), hiddenFluids);
+		filterDrink(CRItems.LIME_GREEN_TEA.get(), CRFluids.LIME_GREEN_TEA.get(), hiddenFluids);
+		filterDrink(CRItems.POMEGRANATE_BLACK_TEA.get(), CRFluids.POMEGRANATE_BLACK_TEA.get(), hiddenFluids);
+		filterDrink(CRItems.VERNAL_PURGE.get(), CRFluids.VERNAL_PURGE.get(), hiddenFluids);
+		filterDrink(CRItems.STRONG_VERNAL_PURGE.get(), CRFluids.STRONG_VERNAL_PURGE.get(), hiddenFluids);
+		filterDrink(CRItems.LIMBO_BREW.get(), CRFluids.LIMBO_BREW.get(), hiddenFluids);
+		filterDrink(CRItems.LONG_LIMBO_BREW.get(), CRFluids.LONG_LIMBO_BREW.get(), hiddenFluids);
+		filterDrink(CRItems.STRONG_LIMBO_BREW.get(), CRFluids.STRONG_LIMBO_BREW.get(), hiddenFluids);
+		filterDrink(CRItems.SWEET_RECOVERY.get(), CRFluids.SWEET_RECOVERY.get(), hiddenFluids);
+		filterDrink(CRItems.LONG_SWEET_RECOVERY.get(), CRFluids.LONG_SWEET_RECOVERY.get(), hiddenFluids);
+		filterDrink(CRItems.STRONG_SWEET_RECOVERY.get(), CRFluids.STRONG_SWEET_RECOVERY.get(), hiddenFluids);
 		if (!Modid.BC.loaded()) {
 			hiddenFluids.addAll(List.of(
 				new FluidStack(CRFluids.CREAM_CHEESE.get(), 1000),
@@ -151,11 +145,8 @@ public class JEIPlugin implements IModPlugin {
 		}
 	}
 
-	private static void filterDrink(Item drink, Fluid fluid, List<ItemStack> hiddenItems, List<FluidStack> hiddenFluids) {
+	private static void filterDrink(Item drink, Fluid fluid, List<FluidStack> hiddenFluids) {
 		boolean enabled = Util.enabled(drink);
-		if (!enabled) {
-			hiddenItems.add(new ItemStack(drink));
-		}
 		// A crafted bottle can exist without a keg. Mint also has a Neapolitan crafting recipe.
 		if (!enabled || !Modid.BC.loaded() || (drink == CRItems.MINT_LIMEADE.get() && !Modid.TSUKI.loaded())) {
 			hiddenFluids.add(new FluidStack(fluid, 1000));
