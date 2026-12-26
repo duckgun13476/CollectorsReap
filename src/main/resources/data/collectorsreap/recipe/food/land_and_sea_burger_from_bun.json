@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "some_assembly_required:burger_bun"
+    },
+    {
+      "item": "collectorsreap:baked_portobello_cap"
+    },
+    {
+      "item": "collectorsreap:chieftain_claw"
+    },
+    {
+      "item": "farmersdelight:beef_patty"
+    },
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:land_and_sea_burger"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "land_and_sea_burger"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "some_assembly_required:burger_bun"
+          }
+        }
+      ]
+    }
+  ]
+}

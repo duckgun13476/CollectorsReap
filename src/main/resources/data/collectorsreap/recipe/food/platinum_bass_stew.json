@@ -1,0 +1,40 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "collectorsreap:platinum_bass_head"
+    },
+    {
+      "item": "collectorsreap:platinum_bass_slice"
+    },
+    {
+      "tag": "c:grain/rice"
+    },
+    {
+      "item": "collectorsreap:lime_slice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:platinum_bass_stew"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "platinum_bass_stew"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_slice"
+        }
+      ]
+    }
+  ]
+}

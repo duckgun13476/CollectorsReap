@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:long_limbo_brew"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:long_limbo_brew"
+  },
+  "unit": "millibuckets"
+}

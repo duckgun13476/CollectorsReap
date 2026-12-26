@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:pink_dragon_fruit_crate"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit_crate"
+        }
+      ]
+    }
+  ]
+}

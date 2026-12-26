@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:pomegranate_black_tea"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:pomegranate_black_tea"
+  },
+  "unit": "millibuckets"
+}

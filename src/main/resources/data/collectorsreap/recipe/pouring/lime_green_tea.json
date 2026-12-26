@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:lime_green_tea"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:lime_green_tea"
+  },
+  "unit": "millibuckets"
+}

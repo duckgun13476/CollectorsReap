@@ -1,5 +1,9 @@
 package net.brdle.collectorsreap.common.event;
 
+import net.brdle.collectorsreap.Util;
+import net.brdle.collectorsreap.common.crafting.EnabledCondition;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.block.CRCauldronInteractions;
 import net.brdle.collectorsreap.common.item.CRItems;
@@ -9,6 +13,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public class ModEvents {
+	@SubscribeEvent
+	public void registerConditions(RegisterEvent event) {
+		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, Util.cr("enabled"), () -> EnabledCondition.CODEC);
+	}
+
 	@SubscribeEvent
 	public void setup(final FMLCommonSetupEvent event) {
 		event.enqueueWork(this::registerCompostables);

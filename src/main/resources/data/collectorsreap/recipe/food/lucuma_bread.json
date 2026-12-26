@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:fruits/lucuma"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:lucuma_bread"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma_bread"
+        }
+      ]
+    }
+  ]
+}

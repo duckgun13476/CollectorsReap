@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "pomegranate_black_tea"
+    }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pomegranate_black_tea"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass_bottle"
+    },
+    {
+      "amount": 250,
+      "id": "collectorsreap:pomegranate_black_tea"
+    }
+  ]
+}

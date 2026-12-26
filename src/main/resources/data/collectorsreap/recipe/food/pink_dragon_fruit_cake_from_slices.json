@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:pink_dragon_fruit_cake"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit_cake"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit_cake_slice"
+        }
+      ]
+    }
+  ]
+}

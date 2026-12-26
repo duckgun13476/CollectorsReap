@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:salmon_slice"
+    },
+    {
+      "item": "farmersdelight:cod_slice"
+    },
+    {
+      "item": "collectorsreap:platinum_bass_slice"
+    },
+    {
+      "tag": "c:salad_ingredients/cabbage"
+    },
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:fish_mix"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "fish_mix"
+    }
+  ]
+}

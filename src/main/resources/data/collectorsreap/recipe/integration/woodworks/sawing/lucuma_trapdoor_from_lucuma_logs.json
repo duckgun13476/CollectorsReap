@@ -1,0 +1,22 @@
+{
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "tag": "collectorsreap:lucuma_logs"
+  },
+  "result": "collectorsreap:lucuma_trapdoor",
+  "count": 2,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma_trapdoor"
+    }
+  ]
+}

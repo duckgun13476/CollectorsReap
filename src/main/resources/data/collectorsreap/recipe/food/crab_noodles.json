@@ -1,0 +1,37 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:cooked_crab_meat"
+    },
+    {
+      "tag": "c:cooked_crab_meat"
+    },
+    {
+      "tag": "c:pasta/raw_pasta"
+    },
+    {
+      "tag": "c:milk"
+    },
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:crab_noodles"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "crab_noodles"
+    }
+  ]
+}

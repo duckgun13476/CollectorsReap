@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "collectorsreap:lucuma_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "collectorsreap:lucuma_planks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma_planks"
+        }
+      ]
+    }
+  ]
+}

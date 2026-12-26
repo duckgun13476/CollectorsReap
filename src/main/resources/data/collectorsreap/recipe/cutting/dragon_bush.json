@@ -1,0 +1,45 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:dragon_bush"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "collectorsreap:pink_dragon_fruit"
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:pink_dye"
+      },
+      "chance": 0.3
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "dragon_bush"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        }
+      ]
+    }
+  ]
+}

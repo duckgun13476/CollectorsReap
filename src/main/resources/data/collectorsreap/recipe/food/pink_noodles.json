@@ -1,0 +1,40 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "tag": "c:pasta/raw_pasta"
+    },
+    {
+      "tag": "c:vegetables/carrot"
+    },
+    {
+      "tag": "c:vegetables/beetroot"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:pink_noodles"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_noodles"
+        }
+      ]
+    }
+  ]
+}

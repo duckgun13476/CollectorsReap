@@ -1,0 +1,34 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "minecraft:water"
+    },
+    "unit": "millibuckets"
+  },
+  "fermentingtime": 1200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "collectorsreap:candied_lime"
+    },
+    {
+      "item": "collectorsreap:candied_lime"
+    },
+    {
+      "item": "tsuki:black_tea_leaves"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:vernal_purge"
+  },
+  "unit": "millibuckets",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tsuki"
+    }
+  ]
+}

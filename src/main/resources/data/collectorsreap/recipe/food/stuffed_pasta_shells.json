@@ -1,0 +1,44 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    },
+    {
+      "tag": "c:cheese/mild/cream"
+    },
+    {
+      "tag": "c:mushrooms"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:stuffed_pasta_shells"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "stuffed_pasta_shells"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "cream_cheese"
+        }
+      ]
+    }
+  ]
+}

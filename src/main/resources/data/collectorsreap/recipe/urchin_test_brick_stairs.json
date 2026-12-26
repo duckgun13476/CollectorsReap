@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "item": "collectorsreap:urchin_test_bricks"
+    }
+  },
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "result": {
+    "count": 4,
+    "id": "collectorsreap:urchin_test_brick_stairs"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin_test"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin_test_brick_stairs"
+        }
+      ]
+    }
+  ]
+}

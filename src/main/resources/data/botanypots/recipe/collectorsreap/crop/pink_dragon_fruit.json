@@ -1,0 +1,75 @@
+{
+  "type": "botanypots:crop",
+  "seed": {
+    "item": "collectorsreap:dragon_fruit_seeds"
+  },
+  "categories": [
+    "dirt",
+    "farmland"
+  ],
+  "growthTicks": 1200,
+  "lightLevel": 14,
+  "display": {
+    "type": "botanypots:transitional",
+    "phases": [
+      {
+        "block": "collectorsreap:pink_dragon_fruits",
+        "properties": {
+          "age": 0,
+          "ropelogged": false
+        }
+      },
+      {
+        "block": "collectorsreap:pink_dragon_fruits",
+        "properties": {
+          "age": 1,
+          "ropelogged": false
+        }
+      },
+      {
+        "block": "collectorsreap:pink_dragon_fruits",
+        "properties": {
+          "age": 2,
+          "ropelogged": false
+        }
+      },
+      {
+        "block": "collectorsreap:pink_dragon_fruits",
+        "properties": {
+          "age": 3,
+          "ropelogged": false
+        }
+      }
+    ]
+  },
+  "drops": [
+    {
+      "chance": 1.0,
+      "output": {
+        "item": "collectorsreap:pink_dragon_fruit"
+      }
+    },
+    {
+      "chance": 0.5,
+      "output": {
+        "item": "collectorsreap:pink_dragon_fruit"
+      }
+    },
+    {
+      "chance": 0.05,
+      "output": {
+        "item": "collectorsreap:dragon_fruit_seeds"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "pink_dragon_fruit"
+    }
+  ]
+}

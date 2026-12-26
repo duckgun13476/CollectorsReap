@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "l": {
+      "tag": "c:fruits/lime"
+    },
+    "m": {
+      "tag": "c:milk/milk_bottle"
+    },
+    "s": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "lll",
+    "mmm",
+    "scs"
+  ],
+  "result": {
+    "id": "collectorsreap:lime_pie"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_pie"
+        }
+      ]
+    }
+  ]
+}

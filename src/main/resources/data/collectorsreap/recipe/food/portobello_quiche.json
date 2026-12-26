@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:cheese"
+    },
+    "e": {
+      "tag": "c:eggs"
+    },
+    "m": {
+      "tag": "c:milk"
+    },
+    "o": {
+      "tag": "c:vegetables/onion"
+    },
+    "p": {
+      "tag": "c:mushrooms/portobello"
+    },
+    "r": {
+      "item": "farmersdelight:pie_crust"
+    }
+  },
+  "pattern": [
+    "pop",
+    "mcm",
+    "ere"
+  ],
+  "result": {
+    "id": "collectorsreap:portobello_quiche"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "portobello_quiche"
+    }
+  ]
+}

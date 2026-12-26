@@ -1,0 +1,52 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:clam"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "collectorsreap:clam_meat",
+        "count": 2
+      }
+    },
+    {
+      "item": {
+        "id": "collectorsreap:clam_meat"
+      },
+      "chance": 0.5
+    },
+    {
+      "item": {
+        "id": "collectorsreap:lunar_pearl"
+      },
+      "chance": 0.1
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "clam"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "clam_meat"
+        }
+      ]
+    }
+  ]
+}

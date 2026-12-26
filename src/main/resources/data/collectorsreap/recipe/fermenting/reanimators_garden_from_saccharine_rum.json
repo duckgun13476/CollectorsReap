@@ -1,0 +1,56 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "fermentingtime": 4800,
+  "ingredients": [
+    {
+      "tag": "c:fruits/lime"
+    },
+    {
+      "tag": "c:fruits/pomegranate"
+    },
+    {
+      "item": "atmospheric:blood_orange"
+    },
+    {
+      "tag": "c:fruits/passion_fruit"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:reanimators_garden"
+  },
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "brewinandchewin:saccharine_rum"
+    },
+    "unit": "millibuckets"
+  },
+  "unit": "millibuckets",
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "reanimators_garden"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "atmospheric:blood_orange"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:fruits/passion_fruit"
+      }
+    }
+  ]
+}

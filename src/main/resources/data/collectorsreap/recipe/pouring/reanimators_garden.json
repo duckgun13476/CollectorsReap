@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:reanimators_garden"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:reanimators_garden"
+  },
+  "unit": "millibuckets"
+}

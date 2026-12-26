@@ -1,0 +1,37 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:raw_clam"
+    },
+    {
+      "tag": "c:pasta/raw_pasta"
+    },
+    {
+      "tag": "c:milk"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:clam_pasta"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "clam_pasta"
+    }
+  ]
+}

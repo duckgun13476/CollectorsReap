@@ -1,0 +1,37 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:cooked_prawn"
+    },
+    {
+      "item": "farmersdelight:salmon_slice"
+    },
+    {
+      "item": "collectorsreap:lime_slice"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:salmon_wrapped_prawn"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "salmon_wrapped_prawn"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_slice"
+        }
+      ]
+    }
+  ]
+}

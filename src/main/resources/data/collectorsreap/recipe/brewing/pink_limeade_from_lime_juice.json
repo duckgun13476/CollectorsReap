@@ -1,0 +1,22 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "collectorsreap:lime_juice"
+    },
+    "unit": "millibuckets"
+  },
+  "fermentingtime": 2400,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "c:fruits/pomegranate"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:pink_limeade"
+  },
+  "unit": "millibuckets"
+}

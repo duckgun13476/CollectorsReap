@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:cooked_prawn"
+    },
+    {
+      "tag": "c:pasta/raw_pasta"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:prawn_noodles"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "prawn_noodles"
+    }
+  ]
+}

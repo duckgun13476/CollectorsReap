@@ -1,0 +1,17 @@
+{
+  "type": "collectorsreap:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:gameplay/sniffer_digging"
+    },
+    {
+      "condition": "collectorsreap:enabled",
+      "item": "skull_lily_seeds"
+    }
+  ],
+  "item": "collectorsreap:skull_lily_seeds",
+  "minAmount": 1,
+  "maxAmount": 1,
+  "chance": 0.14285714285714285
+}

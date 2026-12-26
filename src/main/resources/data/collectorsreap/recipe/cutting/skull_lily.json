@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:skull_lily"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "minecraft:white_dye",
+        "count": 2
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "skull_lily"
+    }
+  ]
+}

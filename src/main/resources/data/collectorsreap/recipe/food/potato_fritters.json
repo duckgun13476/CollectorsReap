@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:vegetables/potato"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    },
+    {
+      "tag": "c:fruits/lime"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:potato_fritters"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "potato_fritters"
+        }
+      ]
+    }
+  ]
+}

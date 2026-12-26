@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": {
+      "tag": "c:eggs"
+    },
+    "m": {
+      "tag": "c:milk"
+    },
+    "p": {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    "s": {
+      "item": "minecraft:sugar"
+    },
+    "w": {
+      "tag": "c:grain/wheat"
+    }
+  },
+  "pattern": [
+    "mpm",
+    "ses",
+    "wpw"
+  ],
+  "result": {
+    "id": "collectorsreap:pink_dragon_fruit_cake"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit_cake"
+        }
+      ]
+    }
+  ]
+}

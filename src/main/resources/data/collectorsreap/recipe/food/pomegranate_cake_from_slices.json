@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    },
+    {
+      "item": "collectorsreap:pomegranate_cake_slice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:pomegranate_cake"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_slice"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_cake"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_cake_slice"
+        }
+      ]
+    }
+  ]
+}

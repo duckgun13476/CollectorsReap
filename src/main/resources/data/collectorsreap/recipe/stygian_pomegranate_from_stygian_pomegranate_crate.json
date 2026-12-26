@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "collectorsreap:stygian_pomegranate_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "collectorsreap:stygian_pomegranate"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "stygian_pomegranate"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "stygian_pomegranate_crate"
+        }
+      ]
+    }
+  ]
+}

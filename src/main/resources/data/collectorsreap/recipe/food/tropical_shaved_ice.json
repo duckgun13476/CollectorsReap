@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:fruits/strawberry"
+    },
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    },
+    {
+      "tag": "c:ice_cubes"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:tropical_shaved_ice"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "tropical_shaved_ice"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neapolitan"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:fruits/strawberry"
+          }
+        }
+      ]
+    }
+  ]
+}

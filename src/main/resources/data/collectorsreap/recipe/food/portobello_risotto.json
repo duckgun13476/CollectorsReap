@@ -1,0 +1,44 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "collectorsreap:baked_portobello_cap"
+    },
+    {
+      "tag": "c:grain/rice"
+    },
+    {
+      "tag": "c:milk"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:portobello_risotto"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "baked_portobello_cap"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello_risotto"
+        }
+      ]
+    }
+  ]
+}

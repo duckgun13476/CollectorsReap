@@ -1,0 +1,55 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "fermentingtime": 4800,
+  "ingredients": [
+    {
+      "tag": "c:fruits/lime"
+    },
+    {
+      "tag": "c:fruits/pomegranate"
+    },
+    {
+      "tag": "c:fruits/strawberry"
+    },
+    {
+      "tag": "c:fruits/strawberry"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:reanimators_garden"
+  },
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "brewinandchewin:saccharine_rum"
+    },
+    "unit": "millibuckets"
+  },
+  "unit": "millibuckets",
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "reanimators_garden"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "atmospheric:blood_orange"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:fruits/strawberry"
+      }
+    }
+  ]
+}

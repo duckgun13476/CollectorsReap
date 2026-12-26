@@ -1,0 +1,50 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "collectorsreap:hot_nether_fruits"
+    },
+    {
+      "tag": "collectorsreap:hot_nether_fruits"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "tag": "c:fruits/pomegranate"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:spicy_grenadine_jelly"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "spicy_grenadine_jelly"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "collectorsreap:hot_nether_fruits"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "c": {
+      "tag": "c:nuggets/copper"
+    },
+    "f": {
+      "tag": "c:feathers"
+    },
+    "n": {
+      "item": "collectorsreap:urchin_needle"
+    }
+  },
+  "pattern": [
+    "n",
+    "c",
+    "f"
+  ],
+  "result": {
+    "id": "collectorsreap:urchin_dart"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin_dart"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:nuggets/copper"
+          }
+        }
+      ]
+    }
+  ]
+}

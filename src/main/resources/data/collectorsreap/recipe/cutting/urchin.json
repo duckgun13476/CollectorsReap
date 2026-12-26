@@ -1,0 +1,51 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:urchin"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "collectorsreap:uni",
+        "count": 2
+      }
+    },
+    {
+      "item": {
+        "id": "collectorsreap:urchin_test"
+      }
+    },
+    {
+      "item": {
+        "id": "collectorsreap:urchin_needle",
+        "count": 6
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "uni"
+        }
+      ]
+    }
+  ]
+}

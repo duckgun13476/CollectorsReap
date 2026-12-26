@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pink_dragon_fruit"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:dragon_fruit_seeds"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pink_dragon_fruit"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "dragon_fruit_seeds"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    },
+    {
+      "item": "collectorsreap:lucuma_cake_slice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:lucuma_cake"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma_cake"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma_cake_slice"
+        }
+      ]
+    }
+  ]
+}

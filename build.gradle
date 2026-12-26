@@ -49,10 +49,6 @@ neoForge {
 
 sourceSets {
     main {
-        java {
-            exclude 'net/brdle/collectorsreap/data/gen/CRLootModifierProvider.java'
-            exclude 'net/brdle/collectorsreap/data/gen/CRRecipeProvider.java'
-        }
         resources { srcDir 'src/generated/resources' }
     }
 }

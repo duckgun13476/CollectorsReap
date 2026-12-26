@@ -235,7 +235,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(CRItemTags.FRUITS_LIME).add(CRItems.LIME.get());
 		this.tag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_LIME)
-			.addOptionalTag(Modid.LOADER.rl("fruits/lemon"));
+			.addOptionalTag(Util.rl("c", "fruits/lemon"));
 		this.tag(CRItemTags.FRUITS)
 			.addTag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_POMEGRANATE)
@@ -254,6 +254,9 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.BULBOUS_ROSE_SEEDS.get())
 			.add(CRItems.HEARTPETALS_SEEDS.get());
 		this.tag(CRItemTags.VEGETABLES_BULLET_PEPPER).addOptional(Modid.MND.rl("bullet_pepper"));
+		this.tag(CRItemTags.COOKED_MUSHROOMS)
+			.add(CRItems.BAKED_PORTOBELLO_CAP.get())
+			.addOptional(Modid.COS.rl("roasted_mushroom"));
 		this.tag(CRItemTags.MUSHROOMS_PORTOBELLO).add(CRItems.PORTOBELLO.get());
 		this.tag(Tags.Items.MUSHROOMS).addTag(CRItemTags.MUSHROOMS_PORTOBELLO);
 		this.tag(CRItemTags.TORTILLA).addOptional(Modid.CD.rl("tortilla"));
@@ -286,7 +289,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.addOptionalTag(Modid.MND.rl("bullet_pepper"))
 			.addOptional(Modid.ND.rl("propelpearl"));
 		this.tag(CRItemTags.RAW_HOGLIN)
-			.addOptionalTag(Modid.LOADER.rl("hoglin_loin"))
+			.addOptionalTag(Util.rl("c", "hoglin_loin"))
 			.addOptionalTag(Modid.MND.rl("raw_hoglin"))
 			.addOptional(Modid.ND.rl("hoglin_loin"));
 		this.tag(CRItemTags.RAW_STRIDER)
@@ -309,7 +312,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(CRItemTags.JUICES_LIME)
 			.add(CRItems.LIMEADE.get())
 			.add(CRItems.STRONG_LIMEADE.get())
-			.addOptionalTag(Modid.LOADER.rl("juices/lime_juice"));
+			.addOptionalTag(Util.rl("c", "juices/lime_juice"));
 		this.tag(CRItemTags.JUICES)
 			.addTag(CRItemTags.JUICES_LIME)
 			.add(ModItems.MELON_JUICE.get());

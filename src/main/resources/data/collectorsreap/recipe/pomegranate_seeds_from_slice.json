@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pomegranate_slice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:pomegranate_seeds"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_slice"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_seeds"
+        }
+      ]
+    }
+  ]
+}

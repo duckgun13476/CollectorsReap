@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": {
+      "tag": "c:eggs"
+    },
+    "l": {
+      "tag": "c:fruits/lucuma"
+    },
+    "m": {
+      "tag": "c:milk"
+    },
+    "s": {
+      "item": "minecraft:sugar"
+    },
+    "w": {
+      "tag": "c:grain/wheat"
+    }
+  },
+  "pattern": [
+    "mlm",
+    "ses",
+    "wlw"
+  ],
+  "result": {
+    "id": "collectorsreap:lucuma_cake"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lucuma_cake"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "tag": "c:gems/amethyst"
+    },
+    "r": {
+      "tag": "c:straw"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "r",
+    "a",
+    "s"
+  ],
+  "result": {
+    "id": "collectorsreap:straw_brush"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "straw_brush"
+    }
+  ]
+}

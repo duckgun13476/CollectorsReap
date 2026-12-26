@@ -1,8 +1,8 @@
 {
   "values": [
-    "#forge:raw_crab_meat",
-    "#forge:raw_clam",
-    "#forge:raw_prawn",
-    "#forge:raw_urchin"
+    "#c:raw_crab_meat",
+    "#c:raw_clam",
+    "#c:raw_prawn",
+    "#c:raw_urchin"
   ]
 }

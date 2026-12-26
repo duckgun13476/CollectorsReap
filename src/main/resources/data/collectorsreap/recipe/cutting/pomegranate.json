@@ -1,0 +1,46 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:pomegranate"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "collectorsreap:pomegranate_slice",
+        "count": 4
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:red_dye",
+        "count": 2
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "pomegranate_slice"
+        }
+      ]
+    }
+  ]
+}

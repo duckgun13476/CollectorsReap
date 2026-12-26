@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:tortilla"
+    },
+    {
+      "item": "collectorsreap:chieftain_claw"
+    },
+    {
+      "tag": "c:raw_clam"
+    },
+    {
+      "tag": "c:cooked_fishes/cod"
+    },
+    {
+      "tag": "c:cooked_fishes/salmon"
+    },
+    {
+      "tag": "c:cooked_prawn"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:sea_wrap"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "sea_wrap"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:tortilla"
+          }
+        }
+      ]
+    }
+  ]
+}

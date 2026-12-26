@@ -1,0 +1,22 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "collectorsreap:limbo_brew"
+    },
+    "unit": "millibuckets"
+  },
+  "fermentingtime": 1200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:strong_limbo_brew"
+  },
+  "unit": "millibuckets"
+}

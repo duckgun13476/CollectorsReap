@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:bread"
+    },
+    {
+      "item": "collectorsreap:baked_portobello_cap"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    },
+    {
+      "tag": "c:salad_ingredients/cabbage"
+    },
+    {
+      "tag": "c:vegetables/carrot"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:portobello_wrap"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello_wrap"
+        },
+        {
+          "type": "neoforge:tag_empty",
+          "tag": "c:tortilla"
+        }
+      ]
+    }
+  ]
+}

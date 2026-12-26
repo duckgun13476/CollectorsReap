@@ -1,0 +1,22 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "id": "collectorsreap:sweet_recovery"
+    },
+    "unit": "millibuckets"
+  },
+  "fermentingtime": 1200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:milk_bucket"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "collectorsreap:long_sweet_recovery"
+  },
+  "unit": "millibuckets"
+}

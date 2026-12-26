@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "collectorsreap:chieftain_leg"
+    },
+    {
+      "item": "collectorsreap:chieftain_leg"
+    },
+    {
+      "item": "collectorsreap:chieftain_leg"
+    },
+    {
+      "tag": "c:milk"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:buttered_legs"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "buttered_legs"
+    }
+  ]
+}

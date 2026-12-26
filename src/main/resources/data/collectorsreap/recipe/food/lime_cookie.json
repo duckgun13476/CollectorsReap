@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:fruits/lime"
+    },
+    {
+      "tag": "c:grain/wheat"
+    },
+    {
+      "tag": "c:grain/wheat"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "collectorsreap:lime_cookie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_cookie"
+        }
+      ]
+    }
+  ]
+}

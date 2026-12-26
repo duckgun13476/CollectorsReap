@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:hermits_sour"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:hermits_sour"
+  },
+  "unit": "millibuckets"
+}

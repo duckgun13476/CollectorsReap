@@ -1,0 +1,47 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "collectorsreap:baked_portobello_cap"
+    },
+    {
+      "tag": "c:pasta/raw_pasta"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "tag": "c:vegetables/onion"
+    },
+    {
+      "tag": "c:milk"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:portobello_pasta"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "baked_portobello_cap"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "portobello_pasta"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:moontear"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "minecraft:light_blue_dye",
+        "count": 2
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "moontear"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "collectorsreap:pink_limeade"
+  },
+  "output": {
+    "count": 1,
+    "id": "collectorsreap:pink_limeade"
+  },
+  "unit": "millibuckets"
+}
