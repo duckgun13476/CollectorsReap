@@ -14,7 +14,6 @@ import net.brdle.collectorsreap.common.loot.CRLootItemConditions;
 import net.brdle.collectorsreap.common.loot.CRLootModifiers;
 import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.pack.CRFoliagePlacerTypes;
-import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;

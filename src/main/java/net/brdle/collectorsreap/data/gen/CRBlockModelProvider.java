@@ -5,7 +5,6 @@ import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintStandingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
-import com.teamabnormals.blueprint.core.Blueprint;
 import com.teamabnormals.blueprint.core.data.client.BlueprintBlockStateProvider;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
@@ -336,10 +335,6 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.simpleBlock(trapped.get(), model);
 	}
 
-	private ModelFile existingModel(String path) {
-		return new ModelFile.ExistingModelFile(resourceBlock(path), models().existingFileHelper);
-	}
-
 	private void cross(Block block) {
 		this.simpleBlock(block, models().cross("block/" + Util.name(block),
 			CRBlockModelProvider.resourceBlock(Util.name(block))).renderType("cutout"));
@@ -367,18 +362,6 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 			return ConfiguredModel.builder()
 				.modelFile(models().cross(stageName, resourceBlock(stageName)).renderType("cutout")).build();
 		}, ignored);
-	}
-
-	private void pomegranateBushBlock(Block block, IntegerProperty ageProperty, EnumProperty<DoubleBlockHalf> halfProperty) {
-		getVariantBuilder(block).forAllStates(state -> {
-			String halfStageName = Util.name(block) + "_" + state.getValue(halfProperty).getSerializedName() + "_stage" + state.getValue(ageProperty);
-			String name = Util.name(block) + "_stage" + state.getValue(ageProperty);
-			return ConfiguredModel.builder()
-				.modelFile(models()
-					.withExistingParent("block/" + halfStageName,
-						Util.cr(Util.name(block) + "_" + state.getValue(halfProperty).getSerializedName()))
-					.texture("0", resourceBlock(name))).build();
-		});
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java

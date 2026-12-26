@@ -22,22 +22,4 @@ public class CRItemSubRegistryHelper extends ItemSubRegistryHelper {
 		BlueprintBoatTypes.registerType(type, () -> boat.get(), () -> chestBoat.get(), () -> block, false);
 		return Pair.of(boat, chestBoat);
 	}
-
-	/*
-	public DeferredHolder<Item, ? extends Item> createFurnaceBoat(String name, BoatloadBoatType type) {
-		return this.deferredRegister.register(name, () -> new FurnaceBoatItem(type));
-	}
-
-	public DeferredHolder<Item, ? extends Item> createFurnaceBoat(BoatloadBoatType type) {
-		return this.createFurnaceBoat(type.registryName().getPath() + "_furnace_boat", type);
-	}
-
-	public DeferredHolder<Item, ? extends Item> createLargeBoat(String name, BoatloadBoatType type) {
-		return this.deferredRegister.register(name, () -> new LargeBoatItem(type));
-	}
-
-	public DeferredHolder<Item, ? extends Item> createLargeBoat(BoatloadBoatType type) {
-		return this.createLargeBoat("large_" + type.registryName().getPath() + "_boat", type);
-	}
-	 */
 }

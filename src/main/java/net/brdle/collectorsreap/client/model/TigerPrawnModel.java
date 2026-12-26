@@ -58,12 +58,6 @@ public class TigerPrawnModel extends HierarchicalModel<TigerPrawn> {
 
 	@Override
 	public void setupAnim(@NotNull TigerPrawn entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
-		/*float f = 1F;
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
-		this.tail1.yRot = -f * 0.45F * Mth.sin(0.6F * age);
-		 */
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		this.animate(entity.swimAnimationState, TigerPrawnAnimation.MODEL_SWIM, age);
 		this.animate(entity.drownAnimationState, TigerPrawnAnimation.MODEL_DROWN, age);

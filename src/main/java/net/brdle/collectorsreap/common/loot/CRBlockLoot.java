@@ -10,7 +10,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -230,13 +229,6 @@ public class CRBlockLoot extends BlockLootSubProvider {
 		this.dropSelf(CRBlocks.LUCUMA_BOARDS.get());
 		this.dropSelf(CRBlocks.LUCUMA_CHEST.get());
 		this.dropSelf(CRBlocks.TRAPPED_LUCUMA_CHEST.get());
-	}
-
-	private void tallCrop(Block block, Item seed, Item fruit) {
-		this.add(block, b -> LootTable.lootTable().withPool(this.applyExplosionCondition(seed, LootPool.lootPool()
-			.setRolls(ConstantValue.exactly(1.0F))
-			.add(LootItem.lootTableItem(seed).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b).setProperties(StatePropertiesPredicate.Builder.properties()
-				.hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER)))))));
 	}
 
 	private void tallFlower(Block block) {
