@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.33 (NeoForge 1.21.1)
+
+- Urchin Darts now use their intended base damage of 1.5 for both ordinary and boosted throws.
+
 # 1.5.32 (NeoForge 1.21.1)
 
 - Hide disabled items and unavailable Woodworks blocks in the creative tab and JEI, using the item represented by each block.

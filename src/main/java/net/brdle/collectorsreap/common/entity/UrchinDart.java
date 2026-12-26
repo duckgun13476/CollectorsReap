@@ -15,17 +15,16 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class UrchinDart extends AbstractArrow {
+	private static final double BASE_DAMAGE = 1.5D;
+
 	public UrchinDart(EntityType<? extends UrchinDart> type, Level level) {
 		super(type, level);
+		setBaseDamage(BASE_DAMAGE);
 	}
 
 	public UrchinDart(LivingEntity shooter, Level level) {
 		super(CREntities.URCHIN_DART.get(), shooter, level, new ItemStack(CRItems.URCHIN_DART.get()), null);
-	}
-
-	@Override
-	public double getBaseDamage() {
-		return 1.5D;
+		setBaseDamage(BASE_DAMAGE);
 	}
 
 	@Override
