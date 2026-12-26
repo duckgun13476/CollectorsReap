@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.27 (NeoForge 1.21.1)
+
+- Surge now advances on the original hit without multiplying each Volatility splash or cycling through extra levels.
+
 # 1.5.26 (NeoForge 1.21.1)
 
 - Volatility splash hits preserve existing Resistance and no longer grant an unintended Resistance effect to nearby mobs.

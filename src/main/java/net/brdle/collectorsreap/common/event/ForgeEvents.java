@@ -124,6 +124,7 @@ public class ForgeEvents {
 		final DamageSource source = e.getSource();
 		final LivingEntity hurt = e.getEntity();
 		if (
+			!(source instanceof ShockwaveDamageSource) &&
 			source.is(CRDamageSources.TRIGGERS_SURGE) &&
 			source.getEntity() instanceof LivingEntity living &&
 			!living.level().isClientSide() &&
