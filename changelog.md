@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.19 (NeoForge 1.21.1)
+
+- Preserve effect flags, hidden effects and infinite durations when drinking Limbo Brew.
+
 # 1.5.18 (NeoForge 1.21.1)
 
 - Round Surge damage to the nearest half point.

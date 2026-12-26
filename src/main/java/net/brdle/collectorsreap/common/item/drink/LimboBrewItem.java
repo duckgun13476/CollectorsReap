@@ -8,7 +8,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import java.util.Objects;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import org.jetbrains.annotations.NotNull;
 
 public class LimboBrewItem extends CompatDrinkable {
@@ -28,20 +29,22 @@ public class LimboBrewItem extends CompatDrinkable {
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {
 		super.affectConsumer(stack, level, consumer);
 		for (final Holder<MobEffect> effect : Util.getBeneficialEffects(consumer)) {
-			if (consumer.hasEffect(effect)) {
-				final @NotNull MobEffectInstance current = Objects.requireNonNull(consumer.getEffect(effect));
-				final MobEffectInstance extended = new MobEffectInstance(
-					effect,
-					current.getDuration() + this.getBuffExtension(),
-					current.getAmplifier(),
-					current.isVisible(),
-					current.showIcon()
-				);
-				if (!net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(consumer, effect, null)).isCanceled()) {
-					consumer.removeEffect(effect);
-					consumer.forceAddEffect(extended, null);
-				}
+			final MobEffectInstance current = consumer.getEffect(effect);
+			if (current == null || current.isInfiniteDuration() || current.getDuration() <= 0) {
+				continue;
 			}
+			int duration = (int) Math.min(Integer.MAX_VALUE, (long) current.getDuration() + getBuffExtension());
+			if (duration <= current.getDuration()) {
+				continue;
+			}
+			// Keep the existing removal veto, but never detach the active instance.
+			if (NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(consumer, effect, null)).isCanceled()
+					|| consumer.getEffect(effect) != current) {
+				continue;
+			}
+			// A longer effect of equal strength updates in place, including client sync.
+			consumer.addEffect(new MobEffectInstance(effect, duration, current.getAmplifier(),
+				current.isAmbient(), current.isVisible(), current.showIcon()));
 		}
 	}
 }
