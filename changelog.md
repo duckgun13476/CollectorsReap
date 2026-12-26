@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.21 (NeoForge 1.21.1)
+
+- Use an axe on either half of a tall, unripe lime or pomegranate bush to pause natural growth. Successful bonemeal growth or pollination clears the pruning effect.
+
 # 1.5.20 (NeoForge 1.21.1)
 
 - Restore six copper cup soup conversions for Miner's Delight 1.4.5 and return the empty copper cup after eating.

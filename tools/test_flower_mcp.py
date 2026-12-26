@@ -1,8 +1,32 @@
-"""Bounded native survival hand-mining regression in an already-open isolated MCP world.
+"""Survival flower harvesting and fruit bush pruning regression in an already-open isolated MCP world.
 
 Fixtures use commands; actual harvest uses native attack input. No creative-break or loot command.
 """
 import argparse,json,pathlib,time,urllib.request,urllib.parse
+
+def check_pruning(cmd, call, block):
+    for bush in ("lime_bush", "pomegranate_bush"):
+        for age, targets in ((2, (100, 101)), (3, (101, 100))):
+            cmd("setblock 0 101 0 minecraft:air")
+            cmd("setblock 0 100 0 minecraft:air")
+            cmd("setblock 0 99 0 minecraft:farmland[moisture=7]")
+            for y, half in ((100, "lower"), (101, "upper")):
+                cmd(f"setblock 0 {y} 0 collectorsreap:{bush}[age={age},half={half},stunted=false]")
+            cmd("item replace entity @s weapon.mainhand with minecraft:iron_axe")
+            for target in targets:
+                use = call("/singleplayer/use-held-on-block", x=0, y=target, z=0, direction="south")
+                assert use["result"] == "BLOCK_USE_SENT", use
+                time.sleep(0.4)
+                for y, half in ((100, "lower"), (101, "upper")):
+                    state = block(y)
+                    assert state["block"] == "block.collectorsreap." + bush, state
+                    assert state["properties"] == {"age": str(age), "half": half, "stunted": "true"}, state
+                # The second click on the other half must leave the same one point of wear.
+                damage = cmd('data get entity @s SelectedItem.components."minecraft:damage"')
+                assert any(msg["text"].endswith(": 1") for msg in damage["new_messages"]), damage
+            print("PASS", bush, "prune and repeat", age, flush=True)
+            yield dict(bush=bush, age=age, first=targets[0], damage=1)
+
 
 def main():
     p=argparse.ArgumentParser()
@@ -90,6 +114,7 @@ def main():
             results.append(dict(flower=flower,growth=stages))
             print('PASS',flower,'bonemeal age0->4',flush=True)
             cmd('setblock 0 101 0 minecraft:air');cmd('setblock 0 100 0 minecraft:air')
+        results.extend(check_pruning(cmd, call, block))
     finally:
         call('/release-all-keys')
         out.parent.mkdir(parents=True,exist_ok=True)

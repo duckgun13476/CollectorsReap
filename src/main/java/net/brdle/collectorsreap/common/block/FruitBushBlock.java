@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -110,12 +109,14 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 	}
 
 	private @NotNull InteractionResult useBush(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand) {
-		if (state.getValue(AGE) != MAX_AGE && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
-			return InteractionResult.PASS;
-		}
-		if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
-			state = level.getBlockState(pos.below());
+		if (this.isUpper(state)) {
 			pos = pos.below();
+			state = level.getBlockState(pos);
+		}
+		// Both picking and pruning update the pair. Never create or replace a missing half.
+		if (!this.isLower(state) || !this.isTall(state) ||
+			level.getBlockState(pos.above()) != state.setValue(HALF, DoubleBlockHalf.UPPER)) {
+			return InteractionResult.PASS;
 		}
 		if (state.getValue(AGE) == MAX_AGE) {
 			if (state.getBlock() instanceof PomegranateBushBlock && !player.getItemInHand(hand).is(Tags.Items.TOOLS_SHEAR)) {
@@ -128,16 +129,20 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 			level.setBlock(pos.above(), picked.setValue(HALF, DoubleBlockHalf.UPPER), 2); // Revert upper to pre-flowering
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
 			return InteractionResult.sidedSuccess(level.isClientSide());
-		} else if (player.getItemInHand(hand).getItem() instanceof AxeItem && !state.hasProperty(STUNTED)) {
+		}
+		ItemStack tool = player.getItemInHand(hand);
+		if (!(tool.getItem() instanceof AxeItem) || state.getValue(STUNTED)) {
+			return InteractionResult.PASS;
+		}
+		if (!level.isClientSide()) {
 			BlockState stunted = state.setValue(STUNTED, true);
-			level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1F, 1F);
 			level.setBlockAndUpdate(pos, stunted);
 			level.setBlockAndUpdate(pos.above(), stunted.setValue(HALF, DoubleBlockHalf.UPPER));
+			level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1F, 1F);
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, stunted));
-			player.getItemInHand(hand).hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			tool.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 		}
-		return InteractionResult.PASS;
+		return InteractionResult.sidedSuccess(level.isClientSide());
 	}
 
 	public int getMaxBonus() {
