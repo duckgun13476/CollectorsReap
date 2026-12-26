@@ -53,6 +53,9 @@ sourceSets {
     main {
         resources { srcDir 'src/generated/resources' }
     }
+    test {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
 }
 
 repositories {
@@ -94,6 +97,8 @@ def modArtifacts = [
 def localMods = providers.gradleProperty('modDepsDir').orNull
 tasks.named('test', Test) {
     useJUnitPlatform()
+    // Minecraft initializes its log files when the model tests run.
+    workingDir layout.buildDirectory.get().asFile
     classpath += sourceSets.main.compileClasspath
 }
 

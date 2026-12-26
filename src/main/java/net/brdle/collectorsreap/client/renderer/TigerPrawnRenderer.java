@@ -30,11 +30,17 @@ public class TigerPrawnRenderer extends MobRenderer<TigerPrawn, TigerPrawnModel>
 	}
 
 	@Override
+	protected float getFlipDegrees(@NotNull TigerPrawn entity) {
+		// The suffocation pose already includes the death roll.
+		return entity.drownAnimationState.isStarted() ? 0F : super.getFlipDegrees(entity);
+	}
+
+	@Override
 	protected void setupRotations(@NotNull TigerPrawn entityLiving, @NotNull PoseStack stack, float pAgeInTicks, float pRotationYaw, float pPartialTicks, float pScale) {
 		super.setupRotations(entityLiving, stack, pAgeInTicks, pRotationYaw, pPartialTicks, pScale);
 		float f = 4.3F * Mth.sin(0.6F * pAgeInTicks);
 		stack.mulPose(Axis.YP.rotationDegrees(f));
-		if (!entityLiving.isInWater()) {
+		if (!entityLiving.isInWater() && !entityLiving.drownAnimationState.isStarted()) {
 			stack.translate(0.1D, 0.1D, -0.1D);
 			stack.mulPose(Axis.ZP.rotationDegrees(90F));
 		}

@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.23 (NeoForge 1.21.1)
+
+- Restore whole-body swimming and suffocation poses for platinum bass and tiger prawns. Prevent the renderer from rolling an already sideways model a second time.
+
 # 1.5.22 (NeoForge 1.21.1)
 
 - Stop the swimming animation when platinum bass and tiger prawns run out of air or die.

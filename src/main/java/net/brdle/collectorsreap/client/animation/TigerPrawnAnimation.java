@@ -10,7 +10,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 @OnlyIn(Dist.CLIENT)
 public class TigerPrawnAnimation {
 	public static final AnimationDefinition MODEL_SWIM = AnimationDefinition.Builder.withLength(0.52f).looping()
-		.addAnimation("Whole",
+		.addAnimation("root",
 			new AnimationChannel(AnimationChannel.Targets.ROTATION,
 				new Keyframe(0f, KeyframeAnimations.degreeVec(5f, 0f, 0f),
 					AnimationChannel.Interpolations.LINEAR),
@@ -110,11 +110,11 @@ public class TigerPrawnAnimation {
 					AnimationChannel.Interpolations.LINEAR))).build();
 
 	public static final AnimationDefinition MODEL_DROWN = AnimationDefinition.Builder.withLength(0.12f).looping()
-		.addAnimation("Whole",
+		.addAnimation("root",
 			new AnimationChannel(AnimationChannel.Targets.POSITION,
 				new Keyframe(0f, KeyframeAnimations.posVec(0f, -3f, 0f),
 					AnimationChannel.Interpolations.LINEAR)))
-		.addAnimation("Whole",
+		.addAnimation("root",
 			new AnimationChannel(AnimationChannel.Targets.ROTATION,
 				new Keyframe(0f, KeyframeAnimations.degreeVec(0f, 0f, -90f),
 					AnimationChannel.Interpolations.LINEAR)))

@@ -30,11 +30,20 @@ public class PlatinumBassRenderer extends MobRenderer<PlatinumBass, PlatinumBass
 	}
 
 	@Override
+	protected float getFlipDegrees(@NotNull PlatinumBass entity) {
+		// The suffocation pose already includes the death roll.
+		return entity.drownAnimationState.isStarted() ? 0F : super.getFlipDegrees(entity);
+	}
+
+	@Override
 	protected void setupRotations(@NotNull PlatinumBass entityLiving, @NotNull PoseStack stack, float pAgeInTicks, float pRotationYaw, float pPartialTicks, float pScale) {
 		super.setupRotations(entityLiving, stack, pAgeInTicks, pRotationYaw, pPartialTicks, pScale);
 		float f = 4.3F * Mth.sin(0.6F * pAgeInTicks);
 		stack.mulPose(Axis.YP.rotationDegrees(f));
-		if (!entityLiving.isInWater()) {
+		if (entityLiving.drownAnimationState.isStarted()) {
+			// The rotated body pivots at ground level. Allow for its half-width at peak scale.
+			stack.translate(0D, 3D * 1.2D / 16D, 0D);
+		} else if (!entityLiving.isInWater()) {
 			stack.translate(0.1D, 0.1D, -0.1D);
 			stack.mulPose(Axis.ZP.rotationDegrees(90F));
 		}
