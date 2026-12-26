@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.15 (NeoForge 1.21.1)
+
+- Restored weighted chest loot and biome-specific fishing drops with Blueprint 8.
+
 # 1.5.14 (NeoForge 1.21.1)
 
 - Pinned the build dependencies and added Java 21 builds for Windows and Linux.
