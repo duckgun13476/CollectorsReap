@@ -218,6 +218,13 @@ public class ForgeEvents {
 		}
 	}
 
+	// Mark only the secondary hits. A real Resistance effect would alter damage and replace existing buffs.
+	private static final class ShockwaveDamageSource extends DamageSource {
+		private ShockwaveDamageSource(DamageSource hit) {
+			super(hit.typeHolder(), hit.getDirectEntity(), hit.getEntity(), hit.sourcePositionRaw());
+		}
+	}
+
 	// Volatility
 	private boolean validateVolatile(LivingEntity attacker) {
 		return (
@@ -233,7 +240,7 @@ public class ForgeEvents {
 		LivingEntity victim = e.getEntity();
 		if (
 			victim instanceof Mob &&
-			e.getSource().getEntity() != null &&
+			!(e.getSource() instanceof ShockwaveDamageSource) &&
 			!victim.level().isClientSide() &&
 			victim.level() instanceof ServerLevel server &&
 			!victim.hasEffect(MobEffects.DAMAGE_RESISTANCE) &&
@@ -254,11 +261,11 @@ public class ForgeEvents {
 				.stream().limit(3 + level).toList();
 			if (!mobs.isEmpty()) {
 				float hurtAmount = Math.round(((e.getNewDamage() + ((level + 2F) * 0.85F)) / (mobs.size() + 1)) * 2F) / 2F;
+				DamageSource shockwave = new ShockwaveDamageSource(e.getSource());
 				mobs.forEach(mob -> {
-					mob.forceAddEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 0), null);
 					Vec3 vec32 = mob.getEyePosition().subtract(victim.position().add(0D, 1F, 0D)).normalize();
 					mob.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.2F, 1.75F);
-					mob.hurt(e.getSource(), hurtAmount);
+					mob.hurt(shockwave, hurtAmount);
 					double d1 = (1D - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * 0.75D;
 					mob.push(vec32.x() * d1, vec32.y() * d1 * 0.35D, vec32.z() * d1);
 				});

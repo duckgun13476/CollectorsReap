@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.26 (NeoForge 1.21.1)
+
+- Volatility splash hits preserve existing Resistance and no longer grant an unintended Resistance effect to nearby mobs.
+
 # 1.5.25 (NeoForge 1.21.1)
 
 - Prevent Volatility and adzuki gummies from changing which targets phantoms and pets can attack.
