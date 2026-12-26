@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -55,38 +57,54 @@ sourceSets {
 
 repositories {
     mavenCentral()
-    maven {
-        name = "Curse Maven"
-        url = "https://www.cursemaven.com"
-        content {
-            includeGroup "curse.maven"
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = uri('https://api.modrinth.com/maven')
+                metadataSources { artifact() }
+            }
         }
+        filter { includeGroup 'maven.modrinth' }
     }
-    maven { url "https://maven.blamejared.com/" }
-    maven { url "https://maven.teamabnormals.com/" }
-    maven { url "https://maven.tterrag.com/" }
-    maven { url "https://maven.ryanliptak.com/" }
+    exclusiveContent {
+        forRepository {
+            maven { url = uri('https://maven.teamabnormals.com/') }
+        }
+        filter { includeModule 'com.teamabnormals', 'blueprint' }
+    }
 }
 
+// Pin Modrinth version IDs, not version labels shared by multiple loaders.
+def modArtifacts = [
+    ['maven.modrinth:R2OftAxM:9gp7w8NC', 'FarmersDelight-1.21.1-1.3.1.jar',
+     'f02ffbf597af17d481b930daeed4b5906d6a6fddb464d392f28f42560965f4f4'],
+    ['com.teamabnormals:blueprint:1.21.1-8.0.8', 'blueprint-1.21.1-8.0.8.jar',
+     '8f33a2914d23d660139ceb16cd8270febff6dc6ea49979bf875408945344519f'],
+    ['maven.modrinth:hIu9KJTT:CKLYp96Y', 'BrewinAndChewin-neoforge-4.4.2+1.21.1.jar',
+     '2164f5c859b928d689f6cef566081f0db5b3339d401ef84eee84b2c28ffa8105'],
+    ['maven.modrinth:u6dRKJwZ:YAcQ6elZ', 'jei-1.21.1-neoforge-19.27.0.340.jar',
+     '8aaf547432f1b4958239b036356b910692fe40f858c3073d996f56bbf7c99826'],
+    ['maven.modrinth:nvQzSEkH:yd8FKCmx', 'Jade-1.21.1-NeoForge-15.10.5.jar',
+     '067bb4b007e1d6f6b79f0afe99c91252aa825472b99a76d33a60d24442f9e92d'],
+    ['maven.modrinth:EsAfCjCV:uAKA6Laj', 'appleskin-neoforge-mc1.21-3.0.9.jar',
+     '38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df'],
+    ['maven.modrinth:O53VhQoZ:YZae6njR', 'MyNethersDelight-1.21.1-1.10.1.jar',
+     '17ee246df1af81ccb8f340c99975b2c40e8009a25a9859f9240d325b241e3063']
+]
+def localMods = providers.gradleProperty('modDepsDir').orNull
 dependencies {
-    compileOnly fileTree(dir: 'E:/upgrade/serverneoforge/mods', include: [
-            'FarmersDelight-1.21.1-*.jar',
-            'blueprint-1.21.1-*.jar',
-            'BrewinAndChewin-neoforge-*.jar',
-            'jei-1.21.1-neoforge-*.jar',
-            'Jade-1.21.1-NeoForge-*.jar',
-            'appleskin-neoforge-mc1.21-*.jar',
-            'MyNethersDelight-1.21.1-*.jar'
-    ])
-    runtimeOnly fileTree(dir: 'E:/upgrade/serverneoforge/mods', include: [
-            'FarmersDelight-1.21.1-*.jar',
-            'blueprint-1.21.1-*.jar',
-            'BrewinAndChewin-neoforge-*.jar',
-            'jei-1.21.1-neoforge-*.jar',
-            'Jade-1.21.1-NeoForge-*.jar',
-            'appleskin-neoforge-mc1.21-*.jar',
-            'MyNethersDelight-1.21.1-*.jar'
-    ])
+    modArtifacts.each { coordinate, filename, sha256 ->
+        if (localMods == null) {
+            implementation(coordinate + '@jar') { transitive = false }
+        } else {
+            def jarFile = file(localMods).toPath().resolve(filename).toFile()
+            if (!jarFile.isFile() || MessageDigest.getInstance('SHA-256')
+                    .digest(jarFile.bytes).encodeHex().toString() != sha256) {
+                throw new GradleException("Missing or mismatched dependency: " + jarFile + " (expected SHA-256 " + sha256 + ")")
+            }
+            implementation files(jarFile)
+        }
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

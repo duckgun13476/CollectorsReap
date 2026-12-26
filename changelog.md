@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.14 (NeoForge 1.21.1)
+
+- Pinned the build dependencies and added Java 21 builds for Windows and Linux.
+
 # 1.5.13 (NeoForge 1.21.1)
 
 The 1.5.6 patch series now uses consecutive patch versions.
