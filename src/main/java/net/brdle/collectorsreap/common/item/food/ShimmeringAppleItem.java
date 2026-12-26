@@ -70,14 +70,11 @@ public class ShimmeringAppleItem extends ConsumableItem {
 				} else {
 					return;
 				}
-				if (!effectList.isEmpty()) {
+				if (!effectList.isEmpty() && consumer.getEffect(effect) == instance && consumer.removeEffect(effect)) {
 					final Holder<MobEffect> selectedEffect = effectList.remove(random.nextInt(effectList.size()));
 					final int duration = Math.min(instance.getDuration(), random.nextIntBetweenInclusive(800, 2400));
 					final int amp = Math.min(instance.getAmplifier(), 2);
-					if (!net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(consumer, effect, null)).isCanceled()) {
-						consumer.removeEffect(effect);
-						consumer.forceAddEffect(new MobEffectInstance(selectedEffect, duration, amp), consumer);
-					}
+					consumer.forceAddEffect(new MobEffectInstance(selectedEffect, duration, amp), consumer);
 				}
 			}
 		);

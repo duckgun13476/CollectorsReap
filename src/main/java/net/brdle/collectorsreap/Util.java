@@ -34,8 +34,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.*;
 import java.util.function.Supplier;
@@ -233,14 +231,7 @@ public class Util {
 	// Returns True if effect is removed
 	public static boolean removeEffect(@NotNull LivingEntity entity, @NotNull MobEffect effect) {
 		Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
-		if (
-			entity.hasEffect(holder) &&
-			!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, holder, null)).isCanceled() // True if event is canceled
-		) {
-			entity.removeEffect(holder);
-			return true;
-		}
-		return false;
+		return entity.hasEffect(holder) && entity.removeEffect(holder);
 	}
 
 	public static void removeEffects(@NotNull LivingEntity entity, @NotNull Collection<MobEffect> effects) {
@@ -286,9 +277,7 @@ public class Util {
 
 	public static void removeCurableEffects(@NotNull final LivingEntity entity) {
 		for (Holder<MobEffect> effect : getCurableEffects(entity)) {
-			if (!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effect, null)).isCanceled()) {
-				entity.removeEffect(effect);
-			}
+			entity.removeEffect(effect);
 		}
 	}
 

@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.31 (NeoForge 1.21.1)
+
+- Shimmering Apples and Vernal Purge now send one removal event per effect. A veto keeps the original effect without granting a replacement.
+
 # 1.5.30 (NeoForge 1.21.1)
 
 - Corrosion works from level I and respects the attacker’s creative mode. Thrown tridents take five durability damage per level.
