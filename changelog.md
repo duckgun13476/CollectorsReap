@@ -1,6 +1,18 @@
 ## Version History
 
 
+# 1.5.13 (NeoForge 1.21.1)
+
+The 1.5.6 patch series now uses consecutive patch versions.
+
+- 1.5.13 (patch 7)
+- 1.5.12 (patch 6)
+- 1.5.11 (patch 5)
+- 1.5.10 (patch 4)
+- 1.5.9 (patch 3)
+- 1.5.8 (patch 2)
+- 1.5.7 (patch 1)
+
 # 1.5.5
 
 ### Updates
