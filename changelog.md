@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.22 (NeoForge 1.21.1)
+
+- Stop the swimming animation when platinum bass and tiger prawns run out of air or die.
+
 # 1.5.21 (NeoForge 1.21.1)
 
 - Use an axe on either half of a tall, unripe lime or pomegranate bush to pause natural growth. Successful bonemeal growth or pollination clears the pruning effect.

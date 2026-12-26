@@ -59,6 +59,7 @@ public class PlatinumBass extends AbstractFish {
 	public void tick() {
 		if (this.level().isClientSide()) {
 			if (this.isDeadOrDying() || this.getAirSupply() < this.getMaxAirSupply() - 20) {
+				this.swimAnimationState.stop();
 				this.drownAnimationState.startIfStopped(this.tickCount);
 			} else {
 				this.drownAnimationState.stop();
