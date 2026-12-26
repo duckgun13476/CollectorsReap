@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "b": {
-      "tag": "c:berries"
+      "tag": "c:foods/berry"
     },
     "c": {
       "tag": "c:fruits/citrus"
     },
     "d": {
-      "tag": "c:dough"
+      "tag": "c:foods/dough"
     },
     "m": {
       "tag": "c:milk"

@@ -9,13 +9,13 @@
       "item": "collectorsreap:baked_portobello_cap"
     },
     {
-      "tag": "c:salad_ingredients/cabbage"
+      "tag": "c:foods/cabbage"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     }
   ],
   "result": {

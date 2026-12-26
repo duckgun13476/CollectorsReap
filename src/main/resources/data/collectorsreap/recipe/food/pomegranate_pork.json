@@ -7,7 +7,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:raw_pork"
+      "tag": "c:foods/raw_pork"
     },
     {
       "item": "minecraft:honey_bottle"
@@ -16,7 +16,7 @@
       "tag": "c:fruits/pomegranate"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "item": "minecraft:carrot"

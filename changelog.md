@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.24 (NeoForge 1.21.1)
+
+- Restore crafting and cooking recipes that referenced empty ingredient tags, including lime cookies and chieftain crab. Lime pie still requires bottled milk.
+
 # 1.5.23 (NeoForge 1.21.1)
 
 - Restore whole-body swimming and suffocation poses for platinum bass and tiger prawns. Prevent the renderer from rolling an already sideways model a second time.

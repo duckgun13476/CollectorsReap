@@ -10,10 +10,10 @@
       "item": "minecraft:brown_mushroom"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     }
   ],
   "result": {

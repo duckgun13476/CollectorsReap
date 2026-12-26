@@ -6,7 +6,7 @@
       "item": "minecraft:apple"
     },
     {
-      "tag": "c:salad_ingredients/cabbage"
+      "tag": "c:foods/cabbage"
     },
     {
       "item": "minecraft:melon_slice"
@@ -21,7 +21,7 @@
       "item": "minecraft:sweet_berries"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
       "item": "minecraft:bowl"

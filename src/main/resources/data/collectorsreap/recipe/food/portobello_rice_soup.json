@@ -10,13 +10,13 @@
       "item": "collectorsreap:baked_portobello_cap"
     },
     {
-      "tag": "c:grain/rice"
+      "tag": "c:crops/rice"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
-      "tag": "c:vegetables/carrot"
+      "tag": "c:crops/carrot"
     }
   ],
   "result": {

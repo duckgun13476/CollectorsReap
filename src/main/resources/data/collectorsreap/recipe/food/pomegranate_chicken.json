@@ -7,13 +7,13 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:raw_chicken"
+      "tag": "c:foods/raw_chicken"
     },
     {
       "tag": "c:fruits/pomegranate"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "item": "minecraft:crimson_fungus"
@@ -22,7 +22,7 @@
       "item": "minecraft:warped_fungus"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     }
   ],
   "result": {

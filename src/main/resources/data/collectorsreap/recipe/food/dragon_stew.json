@@ -10,13 +10,13 @@
       "item": "collectorsreap:pink_dragon_fruit"
     },
     {
-      "tag": "c:raw_pork"
+      "tag": "c:foods/raw_pork"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/carrot"
+      "tag": "c:crops/carrot"
     }
   ],
   "result": {

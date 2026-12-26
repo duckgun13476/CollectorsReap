@@ -6,10 +6,10 @@
       "tag": "c:fruits/lime"
     },
     {
-      "tag": "c:grain/wheat"
+      "tag": "c:crops/wheat"
     },
     {
-      "tag": "c:grain/wheat"
+      "tag": "c:crops/wheat"
     }
   ],
   "result": {

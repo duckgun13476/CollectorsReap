@@ -15,7 +15,7 @@
       "item": "minecraft:sugar"
     },
     "w": {
-      "tag": "c:grain/wheat"
+      "tag": "c:crops/wheat"
     }
   },
   "pattern": [

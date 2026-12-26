@@ -10,13 +10,13 @@
       "tag": "c:cheese/mild"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "tag": "c:vegetables"
     },
     {
-      "tag": "c:bread"
+      "tag": "c:foods/bread"
     }
   ],
   "recipe_book_tab": "meals",

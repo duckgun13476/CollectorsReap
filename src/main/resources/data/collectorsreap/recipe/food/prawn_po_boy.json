@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:bread"
+      "tag": "c:foods/bread"
     },
     {
       "tag": "c:cooked_prawn"
@@ -12,13 +12,13 @@
       "tag": "c:eggs"
     },
     {
-      "tag": "c:salad_ingredients/cabbage"
+      "tag": "c:foods/cabbage"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     }
   ],
   "result": {

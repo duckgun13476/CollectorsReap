@@ -10,13 +10,13 @@
       "item": "collectorsreap:chieftain_crab_bucket"
     },
     {
-      "tag": "c:vegetables/carrot"
+      "tag": "c:crops/carrot"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
       "item": "minecraft:dried_kelp"

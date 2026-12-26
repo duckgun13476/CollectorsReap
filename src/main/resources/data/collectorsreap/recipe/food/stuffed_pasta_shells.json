@@ -7,7 +7,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:dough"
+      "tag": "c:foods/dough"
     },
     {
       "item": "farmersdelight:tomato_sauce"

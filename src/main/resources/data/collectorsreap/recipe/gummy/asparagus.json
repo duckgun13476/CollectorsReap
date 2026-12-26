@@ -7,10 +7,10 @@
       "tag": "c:vegetables/asparagus"
     },
     {
-      "tag": "c:vegetables/carrot"
+      "tag": "c:crops/carrot"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "item": "minecraft:kelp"

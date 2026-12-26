@@ -7,13 +7,13 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:raw_mutton"
+      "tag": "c:foods/raw_mutton"
     },
     {
       "tag": "c:fruits/pomegranate"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "item": "minecraft:warped_fungus"

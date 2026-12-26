@@ -15,10 +15,10 @@
       "item": "farmersdelight:beef_patty"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     }
   ],
   "result": {

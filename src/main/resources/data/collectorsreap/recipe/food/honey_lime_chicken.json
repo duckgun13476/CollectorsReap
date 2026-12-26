@@ -7,7 +7,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:raw_chicken"
+      "tag": "c:foods/raw_chicken"
     },
     {
       "item": "minecraft:honey_bottle"
@@ -16,10 +16,10 @@
       "tag": "c:fruits/lime"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
-      "tag": "c:grain/rice"
+      "tag": "c:crops/rice"
     }
   ],
   "result": {

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:bread"
+      "tag": "c:foods/bread"
     },
     {
       "item": "collectorsreap:baked_portobello_cap"
@@ -15,10 +15,10 @@
       "item": "farmersdelight:beef_patty"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     }
   ],
   "result": {

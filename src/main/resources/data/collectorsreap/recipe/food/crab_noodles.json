@@ -13,16 +13,16 @@
       "tag": "c:cooked_crab_meat"
     },
     {
-      "tag": "c:pasta/raw_pasta"
+      "tag": "c:foods/pasta"
     },
     {
       "tag": "c:milk"
     },
     {
-      "tag": "c:vegetables/tomato"
+      "tag": "c:foods/tomato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     }
   ],
   "result": {

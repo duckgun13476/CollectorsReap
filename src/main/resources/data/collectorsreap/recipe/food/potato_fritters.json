@@ -4,10 +4,10 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "tag": "c:vegetables/potato"
+      "tag": "c:crops/potato"
     },
     {
-      "tag": "c:vegetables/onion"
+      "tag": "c:foods/onion"
     },
     {
       "tag": "c:fruits/lime"
