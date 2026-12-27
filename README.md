@@ -12,8 +12,19 @@ Farmer's Delight addon with foods scavenged from the wild.
 ### Building for NeoForge 1.21.1
 
 Use JDK 21 and run `./gradlew clean build` (Windows: `gradlew.bat clean build`).
-The wrapper resolves the pinned Modrinth and Team Abnormals artifacts in `build.gradle`.
-For a local mirror, place the seven exact JARs listed in `modArtifacts` in one directory
+The wrapper resolves the pinned Modrinth, Team Abnormals and CurseMaven artifacts in `build.gradle`.
+For a local mirror, place all JARs listed in `modArtifacts` and `compileOnlyMods` in one directory
 and pass `-PmodDepsDir=/absolute/path/to/mods`. Filenames and SHA-256 must match.
 Other files are ignored. Gradle, NeoForge and mapping caches must already be populated
 before adding `--offline`. The mod JAR is written to `build/libs/`.
+
+### Optional integrations and existing worlds
+
+Install the optional mods on both the server and the client. They are not bundled in the mod JAR.
+
+- Boatload 6.0.2 with Blueprint 8.0.8 enables the Lucuma furnace boat and large boat.
+  Existing items keep their IDs and can be placed directly. Regular Lucuma boats and chest boats work without Boatload.
+- Let Fish Love Reborn 1.1.1 requires NeoForge 21.1.231 or newer.
+  Feed platinum bass with tiger prawns and tiger prawns with seagrass.
+  Existing roe items keep their IDs. For inert roe blocks placed before 1.5.36, collect the roe
+  and place it back on open, still water to start the hatch timer.

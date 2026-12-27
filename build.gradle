@@ -71,6 +71,15 @@ repositories {
     }
     exclusiveContent {
         forRepository {
+            maven {
+                url = uri('https://cursemaven.com')
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule 'curse.maven', 'let-fish-love-reborn-1556616' }
+    }
+    exclusiveContent {
+        forRepository {
             maven { url = uri('https://maven.teamabnormals.com/') }
         }
         filter { includeModule 'com.teamabnormals', 'blueprint' }
@@ -97,7 +106,9 @@ def modArtifacts = [
 // Loaded only by installations that provide the corresponding integration.
 def compileOnlyMods = [
     ['maven.modrinth:hevpK888:cizR5egt', 'boatload-1.21.1-6.0.2.jar',
-     'e9e3ac4e5a625254f475f72eb36692cc49ff9c1f6afd42758eb82987d6d90b54']
+     'e9e3ac4e5a625254f475f72eb36692cc49ff9c1f6afd42758eb82987d6d90b54'],
+    ['curse.maven:let-fish-love-reborn-1556616:8315689', 'letfishlove-1.1.1-mc1.21.1-neoforge.jar',
+     '0fe2e849672ab4e060828b5dc7c80dca0d3e28abd8fd401bab7779305560f66c']
 ]
 def localMods = providers.gradleProperty('modDepsDir').orNull
 tasks.named('test', Test) {

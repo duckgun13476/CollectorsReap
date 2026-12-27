@@ -1,11 +1,20 @@
 package net.brdle.collectorsreap.compat.letfishlove;
 
+import com.chinaex123.letfishlove.capabilities.FishBreedingCapAttacher;
 import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.entity.CREntities;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 public class LetFishLoveCompat {
+	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		FishBreedingCapAttacher.registerModFishCapabilities(event, new String[] {
+			CREntities.PLATINUM_BASS.getId().toString(),
+			CREntities.TIGER_PRAWN.getId().toString()
+		});
+	}
+
 	public static Block platinumBassRoeBlock() {
 		return new CRRoeBlock(CREntities.PLATINUM_BASS::get);
 	}

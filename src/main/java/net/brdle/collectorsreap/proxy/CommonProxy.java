@@ -14,6 +14,7 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.common.loot.CRLootItemConditions;
 import net.brdle.collectorsreap.common.loot.CRLootModifiers;
 import net.brdle.collectorsreap.compat.Modid;
+import net.brdle.collectorsreap.compat.letfishlove.LetFishLoveCompat;
 import net.brdle.collectorsreap.data.pack.CRFoliagePlacerTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -34,6 +35,9 @@ public class CommonProxy {
 		modBus.register(new ModEvents());
 		CRFluids.create(modBus);
 		CREntities.create(modBus);
+		if (Modid.LFL.loaded()) {
+			modBus.addListener(LetFishLoveCompat::registerCapabilities);
+		}
 		CRParticleTypes.create(modBus);
 		CREffects.create(modBus);
 		CRCreativeTab.create(modBus);
