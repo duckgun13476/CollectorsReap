@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.38 (NeoForge 1.21.1)
+
+- Require Boatload 6.0.2 when installed to preserve Lucuma boat types on placement and recovery.
+
 # 1.5.37 (NeoForge 1.21.1)
 
 - Raised the build and minimum runtime version of NeoForge to 21.1.235.

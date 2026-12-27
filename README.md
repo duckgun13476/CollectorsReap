@@ -11,7 +11,7 @@ Farmer's Delight addon with foods scavenged from the wild.
 
 ### Building for NeoForge 1.21.1
 
-Collector's Reap 1.5.37 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
+Collector's Reap 1.5.38 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
 Use JDK 21 and run `./gradlew clean build` (Windows: `gradlew.bat clean build`).
 The wrapper resolves the pinned Modrinth, Team Abnormals and CurseMaven artifacts in `build.gradle`.
 For a local mirror, place all JARs listed in `modArtifacts` and `compileOnlyMods` in one directory
@@ -23,7 +23,9 @@ before adding `--offline`. The mod JAR is written to `build/libs/`.
 
 Install the optional mods on both the server and the client. They are not bundled in the mod JAR.
 
-- Boatload 6.0.2 with Blueprint 8.0.8 enables the Lucuma furnace boat and large boat.
+- Boatload is optional. If installed, use exactly 6.0.2 (tested with Blueprint 8.0.8).
+  NeoForge rejects other versions at startup. The 6.1.x boat registration API differs.
+  Boatload enables the Lucuma furnace boat and large boat.
   Existing items keep their IDs and can be placed directly. Regular Lucuma boats and chest boats work without Boatload.
 - Let Fish Love Reborn 1.1.1 enables breeding and hatching for platinum bass and tiger prawns.
   Feed platinum bass with tiger prawns and tiger prawns with seagrass.
