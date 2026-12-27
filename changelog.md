@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.37 (NeoForge 1.21.1)
+
+- Raised the build and minimum runtime version of NeoForge to 21.1.235.
+
 # 1.5.36 (NeoForge 1.21.1)
 
 - Platinum bass and tiger prawns can breed, lay roe and hatch with Let Fish Love Reborn 1.1.1 on NeoForge 21.1.231 or newer. Existing roe IDs are preserved.
