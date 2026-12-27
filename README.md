@@ -11,7 +11,10 @@ Farmer's Delight addon with foods scavenged from the wild.
 
 ### Building for NeoForge 1.21.1
 
-Collector's Reap 1.5.39 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
+Collector's Reap 1.5.40 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
+Install Farmer's Delight 1.3.1 or newer and Blueprint (tested with 8.0.8) on both the client and server.
+The dragon fruit models and vines use Farmer's Delight crop templates and rope tags.
+
 Use JDK 21 and run `./gradlew clean build` (Windows: `gradlew.bat clean build`).
 The wrapper resolves the pinned Modrinth, Team Abnormals and CurseMaven artifacts in `build.gradle`.
 For a local mirror, place all JARs listed in `modArtifacts` and `compileOnlyMods` in one directory

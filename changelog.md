@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.40 (NeoForge 1.21.1)
+
+- Require Farmer's Delight 1.3.1 or newer for the dragon fruit models and use the current block and item tags.
+
 # 1.5.39 (NeoForge 1.21.1)
 
 - Require the tested Let Fish Love Reborn 1.1.1 build when installed so that fish breeding and roe use the expected API.

@@ -38,4 +38,13 @@ class DependencyVersionsTest {
 		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.1.1")));
 		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.1.2-mc1.21.1-neoforge")));
 	}
+
+	@Test
+	void requiresFarmersDelightWithDragonFruitTemplatesAndTags() throws Exception {
+		var range = dependency("farmersdelight", "required");
+		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.2.9")));
+		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.3.0")));
+		assertTrue(range.containsVersion(new DefaultArtifactVersion("1.3.1")));
+		assertTrue(range.containsVersion(new DefaultArtifactVersion("1.3.2")));
+	}
 }

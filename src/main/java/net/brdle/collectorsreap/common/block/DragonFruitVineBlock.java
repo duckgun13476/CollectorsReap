@@ -95,7 +95,7 @@ public class DragonFruitVineBlock extends CropBlock {
 	public void attemptRopeClimb(@NotNull ServerLevel level, @NotNull BlockPos pos, RandomSource random) {
 		if (random.nextFloat() < 0.3F) {
 			BlockPos posAbove = pos.above();
-			if (level.getBlockState(posAbove).is(ModTags.ROPES)) {
+			if (level.getBlockState(posAbove).is(ModTags.Blocks.ROPES)) {
 				int vineHeight;
 				for (vineHeight = 1; level.getBlockState(pos.below(vineHeight)).is(this); ++vineHeight);
 				if (vineHeight < 3) {
