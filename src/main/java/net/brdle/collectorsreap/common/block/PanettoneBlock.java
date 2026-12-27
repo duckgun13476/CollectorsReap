@@ -33,11 +33,14 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.EventHooks;
 import net.brdle.collectorsreap.compat.CRForgeTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
+import vectorwing.farmersdelight.common.utility.ShapeUtils;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 import org.jetbrains.annotations.NotNull;
 
@@ -46,6 +49,13 @@ public class PanettoneBlock extends Block {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
 	protected static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 10.0D, 13.0D);
+	private static final VoxelShape NORTH_HALF = Block.box(3, 0, 3, 13, 10, 8);
+	private static final List<Map<Direction, VoxelShape>> SHAPES = List.of(
+		ShapeUtils.getShapesRotatedFromNorth(SHAPE),
+		ShapeUtils.getShapesRotatedFromNorth(Shapes.or(NORTH_HALF, Block.box(3, 0, 8, 8, 10, 13))),
+		ShapeUtils.getShapesRotatedFromNorth(NORTH_HALF),
+		ShapeUtils.getShapesRotatedFromNorth(Block.box(8, 0, 3, 13, 10, 8))
+	);
 
 	public final Supplier<Item> slice;
 
@@ -68,7 +78,7 @@ public class PanettoneBlock extends Block {
 
 	@Override
 	public @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
-		return SHAPE;
+		return SHAPES.get(state.getValue(BITES)).get(state.getValue(FACING));
 	}
 
 	@Override

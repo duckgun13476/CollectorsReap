@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.34 (NeoForge 1.21.1)
+
+- Panettone now follows the remaining slices when targeted or collided with, in all four directions.
+
 # 1.5.33 (NeoForge 1.21.1)
 
 - Urchin Darts now use their intended base damage of 1.5 for both ordinary and boosted throws.
