@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.35 (NeoForge 1.21.1)
+
+- Lucuma furnace boats and large boats now place and operate as Boatload boats. Existing item IDs are preserved.
+
 # 1.5.34 (NeoForge 1.21.1)
 
 - Panettone now follows the remaining slices when targeted or collided with, in all four directions.

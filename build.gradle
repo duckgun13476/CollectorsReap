@@ -94,6 +94,11 @@ def modArtifacts = [
     ['maven.modrinth:O53VhQoZ:YZae6njR', 'MyNethersDelight-1.21.1-1.10.1.jar',
      '17ee246df1af81ccb8f340c99975b2c40e8009a25a9859f9240d325b241e3063']
 ]
+// Loaded only by installations that provide the corresponding integration.
+def compileOnlyMods = [
+    ['maven.modrinth:hevpK888:cizR5egt', 'boatload-1.21.1-6.0.2.jar',
+     'e9e3ac4e5a625254f475f72eb36692cc49ff9c1f6afd42758eb82987d6d90b54']
+]
 def localMods = providers.gradleProperty('modDepsDir').orNull
 tasks.named('test', Test) {
     useJUnitPlatform()
@@ -106,18 +111,20 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 
-    modArtifacts.each { coordinate, filename, sha256 ->
+    def addMod = { configuration, coordinate, filename, sha256 ->
         if (localMods == null) {
-            implementation(coordinate + '@jar') { transitive = false }
+            add(configuration, coordinate + '@jar') { transitive = false }
         } else {
             def jarFile = file(localMods).toPath().resolve(filename).toFile()
             if (!jarFile.isFile() || MessageDigest.getInstance('SHA-256')
                     .digest(jarFile.bytes).encodeHex().toString() != sha256) {
                 throw new GradleException("Missing or mismatched dependency: " + jarFile + " (expected SHA-256 " + sha256 + ")")
             }
-            implementation files(jarFile)
+            add(configuration, files(jarFile))
         }
     }
+    modArtifacts.each { addMod('implementation', *it) }
+    compileOnlyMods.each { addMod('compileOnly', *it) }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
