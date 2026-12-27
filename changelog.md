@@ -1,6 +1,10 @@
 ## Version History
 
 
+# 1.5.39 (NeoForge 1.21.1)
+
+- Require the tested Let Fish Love Reborn 1.1.1 build when installed so that fish breeding and roe use the expected API.
+
 # 1.5.38 (NeoForge 1.21.1)
 
 - Require Boatload 6.0.2 when installed to preserve Lucuma boat types on placement and recovery.

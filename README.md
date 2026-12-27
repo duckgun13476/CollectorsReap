@@ -11,7 +11,7 @@ Farmer's Delight addon with foods scavenged from the wild.
 
 ### Building for NeoForge 1.21.1
 
-Collector's Reap 1.5.38 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
+Collector's Reap 1.5.39 requires NeoForge 21.1.235 or newer for Minecraft 1.21.1.
 Use JDK 21 and run `./gradlew clean build` (Windows: `gradlew.bat clean build`).
 The wrapper resolves the pinned Modrinth, Team Abnormals and CurseMaven artifacts in `build.gradle`.
 For a local mirror, place all JARs listed in `modArtifacts` and `compileOnlyMods` in one directory
@@ -27,7 +27,10 @@ Install the optional mods on both the server and the client. They are not bundle
   NeoForge rejects other versions at startup. The 6.1.x boat registration API differs.
   Boatload enables the Lucuma furnace boat and large boat.
   Existing items keep their IDs and can be placed directly. Regular Lucuma boats and chest boats work without Boatload.
-- Let Fish Love Reborn 1.1.1 enables breeding and hatching for platinum bass and tiger prawns.
+- Let Fish Love Reborn is optional. If installed, use [1.1.1 for NeoForge 1.21.1](https://www.curseforge.com/minecraft/mc-mods/let-fish-love-reborn/files/8315689)
+  (`1.1.1-mc1.21.1-neoforge`). NeoForge rejects other versions of `letfishlove` at startup.
+  This integration enables breeding and hatching for platinum bass and tiger prawns.
   Feed platinum bass with tiger prawns and tiger prawns with seagrass.
-  Existing roe items keep their IDs. For inert roe blocks placed before 1.5.36, collect the roe
-  and place it back on open, still water to start the hatch timer.
+  Existing roe items keep their IDs. For inert roe blocks placed before 1.5.36 or without
+  Let Fish Love, use a shovel to collect the roe. Breaking them by hand loses the roe.
+  Place the recovered roe back on open, still water to start the hatch timer.

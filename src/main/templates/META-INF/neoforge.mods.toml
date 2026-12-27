@@ -61,7 +61,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="letfishlove"
 type="optional"
-versionRange="[1.1.1-mc1.21.1-neoforge,2)"
+versionRange="[1.1.1-mc1.21.1-neoforge]"
 ordering="AFTER"
 side="BOTH"
 

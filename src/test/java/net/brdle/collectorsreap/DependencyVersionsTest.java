@@ -30,4 +30,12 @@ class DependencyVersionsTest {
 		assertFalse(range.containsVersion(new DefaultArtifactVersion("6.0.1")));
 		assertFalse(range.containsVersion(new DefaultArtifactVersion("6.1.4")));
 	}
+
+	@Test
+	void requiresRebornBuildWithFishBreedingCapabilities() throws Exception {
+		var range = dependency("letfishlove", "optional");
+		assertTrue(range.containsVersion(new DefaultArtifactVersion("1.1.1-mc1.21.1-neoforge")));
+		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.1.1")));
+		assertFalse(range.containsVersion(new DefaultArtifactVersion("1.1.2-mc1.21.1-neoforge")));
+	}
 }
